@@ -1435,25 +1435,29 @@ medicaid[["df_medicaid_exp_sub"]] |>
 
 ::: {.card}
 
+**The data reported in this update of the CMS Fast Facts are the latest available at the time of publication.**
+
 # Health Spending 
 
-  - Total Medicaid Amount reported as total gross outlays including the Vaccines for Children Program.
+  - Health Insurance expenditures, which include private health insurance, Medicare, Medicaid, CHIP, the Department of Defense, and the Department of Veterans Affairs, are a subset of total National Health Expenditures.
+  - For CMS Federal Program Spending, the Total Medicaid Amount is reported as total gross outlays including the Vaccines for Children Program.
+
 
 # Medicare Enrollment/Utilization
   
-  - Populations may not add due to rounding
-  - Medicare Advantage (MA) total includes both MA and other health plan enrollment
-  - Medicare CY2025 and Medicaid & CHIP  data points are preliminary and subject to change 
+  - Populations may not add due to rounding.
+  - Medicare Advantage (MA) total includes both MA and other health plan enrollment, such as Medicare-Medicaid plans, Medicare cost plans, and Program of All-Inclusive Care for the Elderly (PACE) plans.
+  - Medicare CY2025 and Medicaid & CHIP  data points are preliminary and subject to change.
 
 # Medicare Cost Sharing
 
   - The inpatient hospital deductible applies per benefit period.  
-  - For Part D, the initial coverage limit was eliminated in 2025. More information can be found [here](https://www.cms.gov/files/document/final-cy-2025-part-d-redesign-program-instructions.pdf)
+  - For Part D, the initial coverage limit was eliminated in 2025. More information can be found [here](https://www.cms.gov/files/document/final-cy-2025-part-d-redesign-program-instructions.pdf).
   
 # Medicare Providers
 
-  - In historic Fast Facts files, Labs are categorized as Institutional Providers, but can in fact call under any category. As such, they have been seperated out here so as not to add into the total for Institutional Providers.
-  - Non-Institutional Proviers - Providers utilized by Original Medicare beneficiaries for all Part B non-institutional/DMEPOS provider services.  Providers may be counted in more than one specialty classification but are reported as a single provider in the "Total Providers" count.
+  - In historic Fast Facts files, Medicare labs were categorized as Medicare Institutional Providers. Since Medicare labs provide services in institutional and non-institutional settings, they are now reported separately as to not add the lab count into the total for Medicare Institutional Providers.
+  - Medicare Non-Institutional Providers and Medicare DMEPOS Providers – Providers utilized by Original Medicare beneficiaries for all Medicare Part B non-institutional provider and Medicare DMEPOS provider services.  Providers may be counted in more than one specialty classification but are reported as a single provider in the “Total Medicare Non-Institutional Providers” count and the “Total Medicare DMEPOS Providers” count.
 :::
 
 ### Column
@@ -1462,14 +1466,12 @@ medicaid[["df_medicaid_exp_sub"]] |>
 
 # Medicaid Enrollment/Utilization
 
-  - Populations may not add due to rounding
-  - Total count represent the number of Medicaid and CHIP beneficiaries with comprehensive coverage.  The categories are sourced from data that include beneficiaries with non-comprehensive coverage and do not sum to the total counts.
+  - The Medicaid & CHIP population and expenditure data are from the [Medicaid & CHIP scorecard](https://www.medicaid.gov/state-overviews/scorecard/who-enrolls-medicaid-chip/index.html).
+  - Populations may not add due to rounding.
+  - Total Medicaid and CHIP beneficiary counts represent the number of Medicaid and CHIP beneficiaries with comprehensive coverage.  The categories are sourced from data that include beneficiaries with non-comprehensive coverage and do not sum to the total counts.
   - Dual Eligible includes Aged, Disabled & ESRD; Counts represent full-benefit eligible individuals.
-  - 2025 data not yet available for Dual Eligible and Medicaid Expansion Adults
-  - Payments for All Services includes payments for additional services not broken out separately.
   - Fee-for-service payments = (a) Inpatient Services, (b) Long-Term Care, (c) Physician, Laboratory, and Other Services, and (d) Prescription Drugs
-  - Expenditures by service category do not sum to the total expenditures.  Total expenditures also include Medicare payments for some beneficiaries and adjustments to prior year payments.  Managed care expenditures cover the same services that are delivered via fee-for-service.  Data do not permit allocation of managed care expenditures to the different service categories.  These expenditures are from all Medicaid beneficiaries, regardless of eligibility. 
-  - The Medicaid & CHIP population and expenditure data are from the [Medicaid & CHIP scorecard](https://www.medicaid.gov/state-overviews/scorecard/who-enrolls-medicaid-chip/index.html)
+  - Expenditures by service category do not sum to the total expenditures.  Payments for All Services include payments for additional services not broken out separately.  Additionally, total expenditures also include Medicare payments for some beneficiaries and adjustments to prior year payments.  Managed care expenditures cover the same services that are delivered via fee-for-service.  Data do not permit allocation of managed care expenditures to the different service categories.  These expenditures are from all Medicaid beneficiaries, regardless of eligibility. 
 
 
 # Abbreviations
