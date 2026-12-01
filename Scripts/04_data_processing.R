@@ -983,7 +983,7 @@ v_cs_cats <- c(
   "Part B<br>",
   "Part D<br>*Maximum*",
   "Inpatient Hospital Day<br>*Days 61-90*",
-  "Long Term Reserve Day<br>",
+  "Lifetime Reserve Day<br>",
   "Skilled Nursing Facility Day<br>*Days 21-100*",
   "Out-of-Pocket Threshold<br>"
   # "Part A (Full)",
