@@ -4,7 +4,7 @@
 # REF ID:   4b4e2514
 # LICENSE:  MIT
 # DATE:     2026-03-20
-# UPDATED:  2026-11-24
+# UPDATED:  2026-12-01
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -544,6 +544,11 @@ df_medicare_util <- df_medicare_util |>
 #setup formatting for viz
 df_medicare_util <- df_medicare_util |>
   mutate(
+    category = ifelse(
+      category == "Total (A and/or B)",
+      "Total (A and B)",
+      category
+    ),
     lab_exp = case_when(
       metric == "payments" ~ label_number(
         1,
