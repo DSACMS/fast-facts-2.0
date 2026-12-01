@@ -4,7 +4,7 @@
 # REF ID:   4b4e2514
 # LICENSE:  MIT
 # DATE:     2026-03-20
-# UPDATED:  2026-11-24
+# UPDATED:  2026-12-01
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -544,6 +544,11 @@ df_medicare_util <- df_medicare_util |>
 #setup formatting for viz
 df_medicare_util <- df_medicare_util |>
   mutate(
+    category = ifelse(
+      category == "Total (A and/or B)",
+      "Total (A and B)",
+      category
+    ),
     lab_exp = case_when(
       metric == "payments" ~ label_number(
         1,
@@ -910,7 +915,7 @@ df_cs_trend <- df_cs_trend |>
       "Coinsurance/SNF Day (Days 21-100)" ~
         "Coinsurance/Skilled Nursing Facility Day (Days 21-100)",
       "Coinsurance/LTR Day" ~
-        "Coinsurance/Long Term Reserve Day",
+        "Coinsurance/Lifetime Reserve Day",
       default = sub_category
     ),
     sub_category = case_when(
@@ -978,7 +983,7 @@ v_cs_cats <- c(
   "Part B<br>",
   "Part D<br>*Maximum*",
   "Inpatient Hospital Day<br>*Days 61-90*",
-  "Long Term Reserve Day<br>",
+  "Lifetime Reserve Day<br>",
   "Skilled Nursing Facility Day<br>*Days 21-100*",
   "Out-of-Pocket Threshold<br>"
   # "Part A (Full)",
