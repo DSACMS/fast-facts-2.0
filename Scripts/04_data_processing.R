@@ -915,7 +915,7 @@ df_cs_trend <- df_cs_trend |>
       "Coinsurance/SNF Day (Days 21-100)" ~
         "Coinsurance/Skilled Nursing Facility Day (Days 21-100)",
       "Coinsurance/LTR Day" ~
-        "Coinsurance/Long Term Reserve Day",
+        "Coinsurance/Lifetime Reserve Day",
       default = sub_category
     ),
     sub_category = case_when(
