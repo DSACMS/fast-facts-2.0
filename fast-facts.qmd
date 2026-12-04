@@ -448,7 +448,7 @@ Medicare Part D Beneficiaries <br> `r medicare$years[["medicare_part_d_enrollmen
 #| fig-width: 16
 #| fig-height: 8
 
-medicare[["df_medicare_trend"]]  |> 
+v_medicare_trend <- medicare[["df_medicare_trend"]]  |> 
   ggplot(aes(data_year, value, group = sub_category, fill = fill_color, color = fill_color)) +
   geom_blank(aes(y = value * 1.1)) +
   geom_ribbon(
@@ -462,8 +462,19 @@ medicare[["df_medicare_trend"]]  |>
     linewidth = 2.5
   ) +
   geom_line(
-    data = medicare[["df_medicare_trend"]]  |> filter(data_year != 2025),
+    data = medicare[["df_medicare_trend"]]  |> filter(data_year != max(data_year)),
     linewidth = 3
+  ) +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, " Beneficiaries: ", label_comma()(value)
+      ),
+      data_id = sub_category
+    ),
+    size = 12,
+    alpha = 0
   ) +
   geom_text(
     aes(y = lab_pos, label = end_labs),  
@@ -513,6 +524,8 @@ medicare[["df_medicare_trend"]]  |>
     panel.grid.major.x = element_blank(),
     axis.ticks.x = element_line(color = "gray80")
   )
+
+girafe(ggobj = v_medicare_trend)
 ```
 
 
@@ -619,7 +632,7 @@ medicare[["df_medicare_trend"]]  |>
 #| fig-width: 22
 #| fig-height: 22
 
-medicare[["df_medicare_util"]] |>
+v_medicare_util <- medicare[["df_medicare_util"]] |>
   ggplot(aes(persons_served, payments, fill = category)) +
   geom_text_repel(
     aes(label = sub_category),
@@ -636,6 +649,27 @@ medicare[["df_medicare_util"]] |>
     size = 18
   ) +
   geom_point(aes(shape = category), color = "white", size = 20, alpha = 1) +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\nCategory: ", category,
+        "\nSub-Category: ", sub_category,
+        "\nPersons Served: ", label_number(
+          scale_cut = cut_short_scale(),
+          accuracy = 0.1
+        )(persons_served),
+        "\nProgram Payments: ", label_number(
+          scale_cut = cut_short_scale(),
+          prefix = "$",
+          accuracy = 0.1
+        )(payments)
+      ),
+      data_id = data_year
+    ),
+    size = 8,
+    alpha = 0
+  ) +
   scale_fill_manual(
     values = c(
       ff_colors$scales$cobolt[["300"]],
@@ -662,6 +696,8 @@ medicare[["df_medicare_util"]] |>
     plot.caption = element_text(size = 45, color = "#909090"),
     axis.title = element_text(face = "bold")
   )
+
+girafe(ggobj = v_medicare_util)
 ```
 
 ### Column
@@ -701,11 +737,26 @@ medicare[["df_medicare_util"]] |>
 #| fig-width: 26
 #| fig-height: 8
 
-medicare[["df_part_d_util"]] |>
+v_part_d_util <- medicare[["df_part_d_util"]] |>
   ggplot(aes(x = data_year, y = value, group = sub_category)) +
   geom_blank(aes(y = value * 1.2)) +
   geom_blank(aes(y = value * .8)) +
   geom_line(color = ff_colors$scales$cobolt[["700"]], linewidth = 3.5) +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, ": ", 
+        label_number(
+          scale_cut = cut_short_scale(),
+          accuracy = 0.1
+        )(value)
+      ),
+      data_id = data_year
+    ),
+    size = 8,
+    alpha = 0
+  ) +
   geom_point(
     aes(y = end_point), na.rm = TRUE, 
     color = ff_colors$scales$cobolt[["700"]], size = 10
@@ -740,6 +791,8 @@ medicare[["df_part_d_util"]] |>
     plot.title.position = "plot",
     plot.title = element_text(face = "bold")
   )
+
+girafe(ggobj = v_part_d_util)
 ```
 
 #### Row
@@ -757,11 +810,27 @@ medicare[["df_part_d_util"]] |>
 #| fig-width: 26
 #| fig-height: 8
 
-medicare[["df_part_d_exp"]] |>
+v_part_d_exp <- medicare[["df_part_d_exp"]] |>
   ggplot(aes(x = data_year, y = value, group = sub_category)) +
   geom_blank(aes(y = value * 1.2)) +
   geom_blank(aes(y = value * .8)) +
   geom_line(color = ff_colors$scales$cobolt[["700"]], linewidth = 3.5) +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, ": ", 
+        label_number(
+          scale_cut = cut_short_scale(),
+          prefix = "$",
+          accuracy = 0.1
+        )(value)
+      ),
+      data_id = data_year
+    ),
+    size = 8,
+    alpha = 0
+  ) +
   geom_point(
     aes(y = end_point), na.rm = TRUE, 
     color = ff_colors$scales$cobolt[["700"]], size = 10
@@ -796,6 +865,8 @@ medicare[["df_part_d_exp"]] |>
     plot.title.position = "plot",
     plot.title = element_text(face = "bold")
   )
+
+girafe(ggobj = v_part_d_exp)
 ```
 
 ## Row {.no-title height="5%"}

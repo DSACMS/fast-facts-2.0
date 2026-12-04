@@ -370,8 +370,8 @@ df_medicare_trend <- df_ff |>
   ) |>
   mutate(
     sub_category = sub_category |>
-      str_extract("MA|Orig") |>
-      tolower()
+      str_extract("MA|Original Medicare") |>
+      str_replace("MA", "Medicare Advantage")
   )
 
 df_medicare_trend <- df_medicare_trend |>
@@ -391,17 +391,12 @@ df_medicare_trend <- df_medicare_trend |>
         )
     ),
     lab_cat = case_when(data_year == 2016 ~ sub_category),
-    lab_cat = recode_values(
-      lab_cat,
-      "orig" ~ "Original Medicare",
-      "ma" ~ "Medicare Advantage"
-    ),
     lab_cat_pos = case_when(
-      !is.na(lab_cat) & sub_category == "orig" ~ value + 5e6,
-      !is.na(lab_cat) & sub_category == "ma" ~ value - 5e6
+      !is.na(lab_cat) & sub_category == "Original Medicare" ~ value + 5e6,
+      !is.na(lab_cat) & sub_category == "Medicare Advantage" ~ value - 5e6
     ),
     fill_color = ifelse(
-      sub_category == "orig",
+      sub_category == "Original Medicare",
       ff_colors$scales$cobolt[["300"]],
       ff_colors$scales$cobolt[["900"]]
     )
@@ -423,10 +418,10 @@ df_medicare_ribbon <- df_medicare_trend |>
   select(data_year, sub_category, value) |>
   pivot_wider(names_from = sub_category, values_from = value) |>
   mutate(
-    ymin = pmin(ma, orig),
-    ymax = pmax(ma, orig)
+    ymin = pmin(`Medicare Advantage`, `Original Medicare`),
+    ymax = pmax(`Medicare Advantage`, `Original Medicare`)
   ) |>
-  select(-c(ma, orig))
+  select(-c(`Medicare Advantage`, `Original Medicare`))
 
 #clean up labeling for years in plot
 plot_years <- unique(df_medicare_trend$data_year)
