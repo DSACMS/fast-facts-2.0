@@ -360,7 +360,14 @@ df_medicare_trend <- df_ff |>
     sub_category %in%
       c("Original Medicare Enrollment", "MA & Other Health Plan Enrollment")
   ) |>
-  select(sub_category, data_year, value, is_latest, source_origin) |>
+  select(
+    sub_category,
+    period_type,
+    data_year,
+    value,
+    is_latest,
+    source_origin
+  ) |>
   mutate(
     sub_category = sub_category |>
       str_extract("MA|Orig") |>
@@ -471,6 +478,7 @@ df_part_d <- df_part_d |>
   select(
     group,
     sub_category,
+    period_type,
     data_year,
     value,
     end_point,
@@ -579,6 +587,7 @@ df_medicare_util <- df_medicare_util |>
     category,
     sub_category,
     metric,
+    period_type,
     data_year,
     value,
     is_latest,
@@ -599,12 +608,13 @@ df_medicare_util <- df_medicare_util |>
 #pull HHA year to add to caption if needed
 v_hha_yr <- df_medicare_util |>
   filter(sub_category == "Home Health Agency") |>
-  pull(data_year)
+  unite("year", c(period_type, data_year), sep = " ") |>
+  pull(year)
 
 #add caption if HHA is a different year than Fast Facts
 v_hha_caption <- ifelse(
   length(unique(df_medicare_util$data_year)) > 1,
-  str_glue("Note: Values for Home Health Agency are for CY {v_hha_yr}"),
+  str_glue("Note: Values for Home Health Agency are for {v_hha_yr}"),
   NULL
 )
 
