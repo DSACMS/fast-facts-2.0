@@ -4,7 +4,7 @@
 # REF ID:   4b4e2514
 # LICENSE:  MIT
 # DATE:     2026-03-20
-# UPDATED:  2026-12-01
+# UPDATED:  2026-12-04
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -89,7 +89,16 @@ df_nhe_pc <- df_ff |>
     val_pt = case_when(data_year %in% range(data_year) ~ value),
     lab_val = case_when(data_year %in% range(data_year) ~ value_fmt),
   ) |>
-  select(category, sub_category, data_year, value, fill_color, val_pt, lab_val)
+  select(
+    category,
+    sub_category,
+    period_type,
+    data_year,
+    value,
+    fill_color,
+    val_pt,
+    lab_val
+  )
 
 #other NHE subcategories
 df_nhe_sources <- df_ff |>
