@@ -37,6 +37,7 @@ library(ggrepel)
 library(waffle)
 library(gt, warn.conflicts = FALSE)
 library(gtExtras)
+library(ggiraph)
 
 #add colors
 source("Scripts/98_color_system.R")
@@ -54,9 +55,26 @@ if (!file.exists(fa_path)) {
   )
 }
 
+#register typeface
 register_font(
   name  = "FontAwesome7Solid",
   plain = fa_path
+)
+
+#set default options for interactive plots
+set_girafe_defaults(
+    opts_sizing  = opts_sizing(rescale = TRUE),
+    opts_toolbar = opts_toolbar(hidden = c("saveaspng","fullscreen")),
+    opts_tooltip = opts_tooltip(
+      css = paste(
+        "background:#ffffff;",
+        "color:#333333;",
+        "padding:8px 10px;",
+        "border:1px solid #cccccc;",
+        "border-radius:4px;",
+        "font-family:'Source Sans 3';"
+      )
+    )
 )
 
 #load each dataset needed for each tab, stored in a list element
@@ -498,7 +516,7 @@ medicare[["df_medicare_trend"]]  |>
 #| fig-width: 24
 #| fig-height: 8
 
-medicare[["df_medicare_disagg_trend"]] |> 
+ v_medicare_disagg_trend <- medicare[["df_medicare_disagg_trend"]] |> 
   ggplot(
     aes(
       data_year, value,
@@ -509,6 +527,17 @@ medicare[["df_medicare_disagg_trend"]] |>
   geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
   geom_area(alpha = .4) +
   geom_line() +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, " Beneficiaries: ", label_comma()(value)
+      ),
+      data_id = data_year
+    ),
+    size = 8,
+    alpha = 0
+  ) +
   geom_point(aes(y = val_pt), na.rm = TRUE) +
   geom_text(
     aes(label = lab_val),
@@ -550,6 +579,8 @@ medicare[["df_medicare_disagg_trend"]] |>
     panel.grid = element_blank(),
     panel.spacing = unit(6, "lines")
   ) 
+
+  girafe(v_medicare_disagg_trend)
 ```
 
 ### Column
