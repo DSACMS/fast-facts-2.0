@@ -165,12 +165,23 @@ health_spending[["df_nhe_gdp_share"]] |>
 #| fig-width: 8
 #| fig-height: 8
 
-health_spending[["df_nhe_pc"]] |> 
+v_per_capita <- health_spending[["df_nhe_pc"]] |> 
   ggplot(aes(data_year, value, fill = fill_color, color = fill_color)) +
   geom_blank(aes(y = value * 1.1)) +
   geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
   geom_area(alpha = .2) +
   geom_line() +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\nSpend per capita: ", label_currency()(value)
+      ),
+      data_id = data_year
+    ),
+    size = 8,
+    alpha = 0
+  ) +
   geom_point(aes(y = val_pt), na.rm = TRUE) +
   geom_text(
     aes(label = lab_val),
@@ -191,7 +202,10 @@ health_spending[["df_nhe_pc"]] |>
   scale_color_identity() + 
   coord_cartesian(clip = "off") +
   labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 50) +
+  theme_minimal(
+    base_size = 50,
+    base_family = "Source Sans 3"
+    ) +
   theme(
     legend.position = "none",
     strip.text =
@@ -204,6 +218,8 @@ health_spending[["df_nhe_pc"]] |>
     panel.grid = element_blank(),
     panel.spacing = unit(5, "lines")
   )
+
+girafe(ggobj = v_per_capita)
 
 ```
 
