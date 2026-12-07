@@ -38,6 +38,7 @@ library(waffle)
 library(gt, warn.conflicts = FALSE)
 library(gtExtras)
 library(ggiraph)
+library(htmlwidgets)
 
 #load shared functions and colors
 source("Scripts/99_functions.R")
@@ -239,12 +240,14 @@ girafe(ggobj = v_per_capita)
 #| fig-width: 24
 #| fig-height: 10
 
-health_spending[["df_nhe_sources"]] |> 
+v_nhe_sources <- health_spending[["df_nhe_sources"]] |> 
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col() +
-  geom_text(
-    aes(label = value_format),
+  geom_col_interactive(
+    aes(data_id = sub_category)
+    ) +
+  geom_text_interactive(
+    aes(label = value_format, data_id = sub_category),
     hjust = -.1,
     family = "Source Sans 3",
     size = 18,
@@ -272,6 +275,14 @@ health_spending[["df_nhe_sources"]] |>
       )
   )
 
+girafe(
+  ggobj = v_nhe_sources,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
+
 ```
 
 ### Column
@@ -289,19 +300,27 @@ health_spending[["df_nhe_sources"]] |>
 #| out.height: "100%"
 #| fig-width: 9
 
-health_spending[["df_insurance"]] |>
+v_insurance <- health_spending[["df_insurance"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.3)) +
-  geom_col() +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = sub_category)) +
+  geom_text_interactive(
+    aes(label = value_fmt, data_id = sub_category),
     hjust = -.2, size = 8,
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]]
   ) +
-  facet_wrap(
-    ~fct_reorder(sub_category, value, .desc = TRUE),
-    ncol = 1, scales = "free_y"
+  # facet_wrap(
+  #   ~fct_reorder(sub_category, value, .desc = TRUE),
+  #   ncol = 1, scales = "free_y"
+  # ) +
+  facet_wrap_interactive(
+    vars(sub_category = fct_reorder(sub_category, value, .desc = TRUE)),
+    ncol = 1,
+    scales = "free_y",
+    labeller = labeller(
+      sub_category = labeller_interactive(aes(data_id = sub_category))
+    )
   ) +
   scale_x_continuous(expand = c(.005, .005)) +
   scale_fill_identity() +
@@ -319,6 +338,14 @@ health_spending[["df_insurance"]] |>
     panel.spacing = unit(0, "lines"),
     panel.grid = element_blank()
   )
+
+girafe(
+  ggobj = v_insurance, 
+    options = list(
+    opts_hover(css = "cursor:pointer;", linked = TRUE),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ### Column
@@ -339,20 +366,30 @@ health_spending[["df_insurance"]] |>
 #| fig-width: 8
 #| fig-height: 8
 
-health_spending[["df_spend"]] |>
+spend_data <- health_spending[["df_spend"]]
+spend_categories <- levels(spend_data$category)
+
+v_spend <- spend_data |>
+  mutate(bar_id = paste("bar", match(category, spend_categories), row_number(), sep = "-")) |>
   ggplot(aes(value, sub_category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = bar_id), width = .8) +
+  geom_text_interactive(
+    aes(label = value_fmt, data_id = bar_id),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     size = 18/.pt,
     hjust = -.1
   ) +
-  facet_wrap(
-    ~fct_rev(category), ncol = 1,
-    scales = "free_y", space = "free_y"
+  facet_wrap_interactive(
+    vars(category = fct_rev(category)),
+    ncol = 1,
+    scales = "free_y", space = "free_y",
+    labeller = labeller(
+      category = labeller_interactive(
+        aes(data_id = paste0("strip-", match(category, spend_categories)))
+      )
+    )
   ) +
   scale_x_continuous(expand = c(.005, .005)) +
   scale_fill_identity() +
@@ -368,13 +405,44 @@ health_spending[["df_spend"]] |>
     axis.text.x = element_blank(),
     axis.text.y = element_text(size = 18),
     strip.text =
-      element_text(
+      element_text_interactive(
         family = "Source Sans 3 SemiBold",
         color = ff_colors$scales$steel[["900"]],
         # size = 22,
         hjust = 0
       )
   )
+
+girafe(
+  ggobj = v_spend,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+) |>
+  htmlwidgets::onRender("
+    function(el) {
+      const svg = el.querySelector('svg.ggiraph-svg');
+      let activeStrip = null;
+
+      // ggiraph keeps the bar and its value label active by their shared ID.
+      // Also keep their parent strip active, leaving sibling bars dimmed.
+      function updateStrip(target) {
+        const bar = target?.closest?.('[data-id^=bar-]');
+        const category = bar?.getAttribute('data-id').split('-')[1];
+        const strip = category && svg.querySelector(`[data-id='strip-${category}']`);
+        if (activeStrip) activeStrip.style.removeProperty('opacity');
+        if (strip) strip.style.opacity = '1';
+        activeStrip = strip;
+      }
+
+      svg.querySelectorAll('[data-id^=strip-]').forEach(strip => {
+        strip.style.pointerEvents = 'none';
+      });
+      svg.addEventListener('pointerover', event => updateStrip(event.target));
+      svg.addEventListener('pointerout', event => updateStrip(event.relatedTarget));
+    }
+  ")
 ```
 
 ## Row {.no-title height="5%"}
