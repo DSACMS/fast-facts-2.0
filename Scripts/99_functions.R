@@ -1672,6 +1672,7 @@ plot_medicaid_enrollment <- function(data, label_size, facet = FALSE) {
   ) +
     geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
     ggiraph::geom_area_interactive(aes(data_id = sub_category), alpha = .4) +
+    geom_line() +
     ggiraph::geom_line_interactive(aes(data_id = sub_category)) +
     geom_point(aes(y = val_pt), color = "white", na.rm = TRUE) +
     ggiraph::geom_point_interactive(
