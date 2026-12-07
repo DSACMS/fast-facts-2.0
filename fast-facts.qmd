@@ -634,8 +634,8 @@ girafe(ggobj = v_medicare_trend)
 
 v_medicare_util <- medicare[["df_medicare_util"]] |>
   ggplot(aes(persons_served, payments, fill = category)) +
-  geom_text_repel(
-    aes(label = sub_category),
+  geom_text_repel_interactive(
+    aes(label = sub_category, data_id = category),
     point.padding = grid::unit(2, "mm"),
     box.padding = grid::unit(2, "mm"),
     point.size = 20,
@@ -701,7 +701,13 @@ v_medicare_util <- medicare[["df_medicare_util"]] |>
 girafe(
   ggobj = v_medicare_util,
   options = list(
-    opts_hover(css = "fill:black;stroke:white;", linked = TRUE),
+    opts_hover(
+      css = girafe_css(
+        css = "fill:black;stroke:white;",
+        text = sprintf("fill:%s;stroke:none;", ff_colors$elements[["annotation"]])
+      ),
+      linked = TRUE
+    ),
     opts_hover_key(css = "fill:black;stroke:white;"),
     opts_hover_inv(css = "opacity:0.3;")
   )
