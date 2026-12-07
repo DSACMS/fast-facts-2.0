@@ -448,7 +448,13 @@ Medicare Part D Beneficiaries <br> `r medicare$years[["medicare_part_d_enrollmen
 #| fig-width: 16
 #| fig-height: 8
 
-v_medicare_trend <- medicare[["df_medicare_trend"]]  |> 
+v_medicare_trend <- medicare[["df_medicare_trend"]] |>
+  mutate(
+    enrollment_tooltip = paste0(
+      period_type, ": ", data_year,
+      "\n", sub_category, " Beneficiaries: ", label_comma()(value)
+    )
+  ) |>
   ggplot(aes(data_year, value, group = sub_category, fill = fill_color, color = fill_color)) +
   geom_blank(aes(y = value * 1.1)) +
   geom_ribbon(
@@ -457,39 +463,37 @@ v_medicare_trend <- medicare[["df_medicare_trend"]]  |>
     inherit.aes = FALSE,
     fill = ff_colors$base["warmgray"], alpha = 0.2
   ) +
-  geom_line(
+  geom_line_interactive(
+    data = function(df) slice_max(df, data_year, n = 2, by = sub_category),
+    aes(data_id = sub_category),
     linetype = 'dotted',
     linewidth = 2.5
   ) +
-  geom_line(
-    data = medicare[["df_medicare_trend"]]  |> filter(data_year != max(data_year)),
+  geom_line_interactive(
+    data = function(df) filter(df, data_year != max(data_year)),
+    aes(data_id = sub_category),
     linewidth = 3
   ) +
   geom_point_interactive(
-    aes(
-      tooltip = paste0(
-        period_type, ": ", data_year,
-        "\n", sub_category, " Beneficiaries: ", label_comma()(value)
-      ),
-      data_id = sub_category
-    ),
+    aes(tooltip = enrollment_tooltip, data_id = sub_category),
     size = 12,
     alpha = 0
   ) +
-  geom_text(
-    aes(y = lab_pos, label = end_labs),  
+  geom_text_interactive(
+    aes(y = lab_pos, label = end_labs, data_id = sub_category),
     color = ff_colors$elements[["annotation"]],
     hjust = .1, na.rm = TRUE,
     family = "Source Sans 3"
   ) + 
-  geom_label(
-    aes(y = lab_cat_pos, label = lab_cat), 
+  geom_label_interactive(
+    aes(y = lab_cat_pos, label = lab_cat, data_id = sub_category),
     color = "white",
     na.rm = TRUE, hjust = .3,
     family = "Source Sans 3 SemiBold"
   ) +
-  geom_point(
-    aes(y = end_pt), na.rm = TRUE,
+  geom_point_interactive(
+    aes(y = end_pt, tooltip = enrollment_tooltip, data_id = sub_category),
+    na.rm = TRUE,
     shape = 21, size = 8, color = "white",
     stroke = 5 
   ) +
@@ -525,7 +529,13 @@ v_medicare_trend <- medicare[["df_medicare_trend"]]  |>
     axis.ticks.x = element_line(color = "gray80")
   )
 
-girafe(ggobj = v_medicare_trend)
+girafe(
+  ggobj = v_medicare_trend,
+  options = list(
+    opts_hover(css = "cursor:pointer;", linked = TRUE),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 
@@ -545,7 +555,7 @@ girafe(ggobj = v_medicare_trend)
 #| fig-width: 24
 #| fig-height: 8
 
- v_medicare_disagg_trend <- medicare[["df_medicare_disagg_trend"]] |> 
+v_medicare_disagg_trend <- medicare[["df_medicare_disagg_trend"]] |>
   ggplot(
     aes(
       data_year, value,
@@ -554,27 +564,35 @@ girafe(ggobj = v_medicare_trend)
     )
   ) +
   geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .4) +
-  geom_line() +
+  geom_area_interactive(aes(data_id = sub_category), alpha = .4) +
+  geom_line(color = "white") +
+  geom_line_interactive(aes(data_id = sub_category)) +
+  geom_point(aes(y = val_pt), color = "white", na.rm = TRUE) +
+  geom_point_interactive(aes(y = val_pt, data_id = sub_category), na.rm = TRUE) +
+  geom_text_interactive(
+    aes(label = lab_val, data_id = sub_category),
+    vjust = -1, na.rm = TRUE,
+    family = "Source Sans 3", size = 20,
+    color = ff_colors$elements[["annotation"]]
+  ) +
   geom_point_interactive(
     aes(
       tooltip = paste0(
         period_type, ": ", data_year,
         "\n", sub_category, " Beneficiaries: ", label_comma()(value)
       ),
-      data_id = data_year
+      data_id = sub_category
     ),
     size = 12,
     alpha = 0
   ) +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 20,
-    color = ff_colors$elements[["annotation"]]
+  facet_wrap_interactive(
+    vars(sub_category = fct_reorder2(sub_category, data_year, value)),
+    nrow = 1,
+    labeller = labeller(
+      sub_category = labeller_interactive(aes(data_id = sub_category))
+    )
   ) +
-  facet_grid(. ~ fct_reorder2(sub_category, data_year, value), switch = "y") +
   scale_x_continuous(
     breaks = range(medicare[["df_medicare_disagg_trend"]]$data_year),
     minor_breaks = 
@@ -595,11 +613,10 @@ girafe(ggobj = v_medicare_trend)
   theme_minimal(base_size = 80, , base_family = "Source Sans 3") +
   theme(
     legend.position = "none",
-    strip.text =
-      element_text(
-        color = ff_colors$elements[["title"]],
-        face = "bold"
-      ),
+    strip.text.x = element_text_interactive(
+      color = ff_colors$elements[["title"]],
+      face = "bold"
+    ),
     strip.placement = "outside",
     axis.text.y = element_blank(),
     plot.caption = element_text(size = 50, color = "#909090"),
@@ -609,7 +626,13 @@ girafe(ggobj = v_medicare_trend)
     panel.spacing = unit(6, "lines")
   ) 
 
-  girafe(v_medicare_disagg_trend)
+girafe(
+  ggobj = v_medicare_disagg_trend,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ### Column
