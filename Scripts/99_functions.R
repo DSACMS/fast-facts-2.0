@@ -1492,3 +1492,36 @@ read_hha <- function(path) {
 }
 
 # nolint end: object_usage_linter, return_linter.
+
+# Interactive Repelled Labels -------------------------------------------
+
+# Give each connector the category ID of its automatically placed label.
+geom_text_repel_with_connectors <- function(...) {
+  layer <- ggiraph::geom_text_repel_interactive(...)
+  parent_geom <- layer$geom
+  layer$geom <- ggplot2::ggproto(
+    NULL, parent_geom,
+    draw_panel = function(...) {
+      tree <- parent_geom$draw_panel(...)
+      class(tree) <- c("ff_interactive_repel_tree", class(tree))
+      tree
+    }
+  )
+  layer
+}
+
+makeContent.ff_interactive_repel_tree <- function(x) {
+  tree <- NextMethod()
+  # ggrepel names both the label and its connector with the source row index.
+  connectors <- grep("^segmentrepelgrob[0-9]+$", names(tree$children), value = TRUE)
+  for (name in connectors) {
+    row <- as.integer(sub("^segmentrepelgrob", "", name))
+    curve <- tree$children[[name]]
+    curve_args <- intersect(names(formals(grid::curveGrob)), names(curve))
+    tree$children[[name]] <- do.call(
+      ggiraph::interactive_curve_grob,
+      c(curve[curve_args], list(data_id = tree$data$data_id[row]))
+    )
+  }
+  tree
+}

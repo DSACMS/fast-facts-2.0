@@ -39,8 +39,8 @@ library(gt, warn.conflicts = FALSE)
 library(gtExtras)
 library(ggiraph)
 
-#add colors
-source("Scripts/98_color_system.R")
+#load shared functions and colors
+source("Scripts/99_functions.R")
 
 # Register the OTF font used for pictograms
 fa_path <- "assets/FontAwesome7Free-Solid-900.otf"
@@ -633,8 +633,8 @@ girafe(ggobj = v_medicare_trend)
 #| fig-height: 22
 
 v_medicare_util <- medicare[["df_medicare_util"]] |>
-  ggplot(aes(persons_served, payments, fill = category)) +
-  geom_text_repel_interactive(
+  ggplot(aes(persons_served, payments)) +
+  geom_text_repel_with_connectors(
     aes(label = sub_category, data_id = category),
     point.padding = grid::unit(2, "mm"),
     box.padding = grid::unit(2, "mm"),
@@ -646,10 +646,12 @@ v_medicare_util <- medicare[["df_medicare_util"]] |>
     color = ff_colors$elements[["annotation"]],
     segment.color = ff_colors$elements[["annotation"]],
     segment.size = 2,
-    size = 18
+    size = 18,
+    show.legend = FALSE
   ) +
   geom_point_interactive(
     aes(
+      fill = category,
       shape = category,
       tooltip = paste0(
         period_type, ": ", data_year,
@@ -704,7 +706,8 @@ girafe(
     opts_hover(
       css = girafe_css(
         css = "fill:black;stroke:white;",
-        text = sprintf("fill:%s;stroke:none;", ff_colors$elements[["annotation"]])
+        text = sprintf("fill:%s;stroke:none;", ff_colors$elements[["annotation"]]),
+        line = sprintf("fill:none;stroke:%s;", ff_colors$elements[["annotation"]])
       ),
       linked = TRUE
     ),
