@@ -179,7 +179,7 @@ v_per_capita <- health_spending[["df_nhe_pc"]] |>
       ),
       data_id = data_year
     ),
-    size = 8,
+    size = 12,
     alpha = 0
   ) +
   geom_point(aes(y = val_pt), na.rm = TRUE) +
@@ -564,7 +564,7 @@ girafe(ggobj = v_medicare_trend)
       ),
       data_id = data_year
     ),
-    size = 8,
+    size = 12,
     alpha = 0
   ) +
   geom_point(aes(y = val_pt), na.rm = TRUE) +
@@ -667,7 +667,7 @@ v_medicare_util <- medicare[["df_medicare_util"]] |>
       ),
       data_id = data_year
     ),
-    size = 8,
+    size = 12,
     alpha = 0
   ) +
   scale_fill_manual(
@@ -754,7 +754,7 @@ v_part_d_util <- medicare[["df_part_d_util"]] |>
       ),
       data_id = data_year
     ),
-    size = 8,
+    size = 12,
     alpha = 0
   ) +
   geom_point(
@@ -828,7 +828,7 @@ v_part_d_exp <- medicare[["df_part_d_exp"]] |>
       ),
       data_id = data_year
     ),
-    size = 8,
+    size = 12,
     alpha = 0
   ) +
   geom_point(
