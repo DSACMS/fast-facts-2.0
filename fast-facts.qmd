@@ -937,47 +937,17 @@ girafe(ggobj = v_part_d_exp)
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Premiums") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, hjust = .7, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+cost_sharing_trend <- cost_sharing[["df_cs_trend"]]
+
+cost_sharing_hover <- list(
+  opts_hover(css = "cursor:pointer;"),
+  opts_hover_inv(css = "opacity:0.3;")
+)
+
+girafe(
+  ggobj = plot_cost_sharing(cost_sharing_trend, "Premiums", "Premium", label_hjust = .7),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -996,47 +966,10 @@ cost_sharing[["df_cs_trend"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Deductibles") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+girafe(
+  ggobj = plot_cost_sharing(cost_sharing_trend, "Deductibles", "Deductible"),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -1057,47 +990,10 @@ cost_sharing[["df_cs_trend"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Part A Coinsurance") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+girafe(
+  ggobj = plot_cost_sharing(cost_sharing_trend, "Part A Coinsurance", "Daily coinsurance"),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -1114,49 +1010,14 @@ cost_sharing[["df_cs_trend"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-v_outofpocket <- cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Part D Out-of-Pocket Threshold") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+v_outofpocket <- plot_cost_sharing(
+  cost_sharing_trend, "Part D Out-of-Pocket Threshold", "Out-of-pocket threshold"
+)
 
-v_outofpocket + plot_spacer() + plot_spacer()
+girafe(
+  ggobj = v_outofpocket + plot_spacer() + plot_spacer(),
+  options = cost_sharing_hover
+)
 
 ```
 
