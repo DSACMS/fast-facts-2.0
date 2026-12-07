@@ -1147,12 +1147,12 @@ Medicare Institutional Providers <br> `r providers$years[["Institutional"]]`
 #| fig-width: 14
 #| fig-height: 14
 
-providers[["df_provider_noninst"]] |>
+v_provider_noninst <- providers[["df_provider_noninst"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_text_interactive(
+    aes(label = value_fmt, data_id = category),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     # size = 18,
@@ -1177,6 +1177,14 @@ providers[["df_provider_noninst"]] |>
       ),
   )
 
+girafe(
+  ggobj = v_provider_noninst,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+  )
+
 ```
 
 ### Column
@@ -1195,12 +1203,15 @@ providers[["df_provider_noninst"]] |>
 #| fig-width: 14
 #| fig-height: 14
 
-providers[["df_providers_dmepos"]] |>
+v_providers_dmepos <- providers[["df_providers_dmepos"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = category
+      ),
     family = "Source Sans 3",
     # size = 18,
     color = ff_colors$elements[["annotation"]],
@@ -1219,6 +1230,14 @@ providers[["df_providers_dmepos"]] |>
     panel.grid.major.y = element_blank(),
     axis.text.x = element_blank(),
     # axis.text.y = element_text(size = 50)
+  )
+
+girafe(
+  ggobj = v_providers_dmepos,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
   )
 ```
 
@@ -1239,12 +1258,15 @@ providers[["df_providers_dmepos"]] |>
 #| fig-width: 24
 #| fig-height: 14
 
-providers[["df_provider_inst"]] |>
+v_provider_inst <- providers[["df_provider_inst"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.1)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = category
+      ),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     size = 20,
@@ -1264,6 +1286,14 @@ providers[["df_provider_inst"]] |>
     axis.text.x = element_blank(),
     axis.text.y = element_text(size = 45),
   )
+
+girafe(
+  ggobj = v_provider_inst,
+    options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 
@@ -1283,12 +1313,15 @@ providers[["df_provider_inst"]] |>
 #| fig-width: 24
 #| fig-height: 8
 
-providers[["df_hospital_subset"]] |>
+v_hospital_subset <- providers[["df_hospital_subset"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.1)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = sub_category), width = .8) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = sub_category
+      ),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     hjust = -.2
@@ -1307,6 +1340,14 @@ providers[["df_hospital_subset"]] |>
     axis.text.x = element_blank(),
     axis.text.y = element_text(size = 45),
   )
+
+girafe(
+  ggobj = v_hospital_subset,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 
 ```
 
@@ -1407,12 +1448,18 @@ girafe(
 #| fig-width: 25
 #| fig-height: 15
 
-medicaid[["df_medicaid_exp_sub"]] |>
+v_medicaid_exp_sub <- medicaid[["df_medicaid_exp_sub"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value))) +
   geom_blank(aes(x = value * 1.3)) +
-  geom_col(fill = ff_colors$base[["teal"]]) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(
+    aes(data_id = sub_category),
+    fill = ff_colors$base[["teal"]]
+    ) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = sub_category
+      ),
     hjust = -.1, family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     size = 14
@@ -1433,6 +1480,14 @@ medicaid[["df_medicaid_exp_sub"]] |>
         color = ff_colors$elements[["title"]]
       )
   )
+
+girafe(
+  ggobj = v_medicaid_exp_sub,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ## Row {.no-title height="5%"}
