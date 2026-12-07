@@ -889,7 +889,16 @@ write_rds(medicaid, "Dataout/medicaid.rds")
 #subset data for cost sharing data
 df_cs_trend <- df_ff |>
   filter(topic == "Cost Sharing") |>
-  select(topic, category, sub_category, metric, data_year, value, bound)
+  select(
+    topic,
+    category,
+    sub_category,
+    metric,
+    period_type,
+    data_year,
+    value,
+    bound
+  )
 
 #create necessary fields for viz
 df_cs_trend <- df_cs_trend |>
