@@ -38,28 +38,15 @@ library(waffle)
 library(gt, warn.conflicts = FALSE)
 library(gtExtras)
 library(ggiraph)
-library(htmlwidgets)
 
 #load shared functions and colors
 source("Scripts/99_functions.R")
 
-# Register the OTF font used for pictograms
-fa_path <- "assets/FontAwesome7Free-Solid-900.otf"
-
-#if it doesn't exist, download it
-if (!file.exists(fa_path)) {
-  dir.create(dirname(fa_path), recursive = TRUE, showWarnings = FALSE)
-  download.file(
-    url      = "https://github.com/FortAwesome/Font-Awesome/raw/6.x/otfs/Font%20Awesome%206%20Free-Solid-900.otf",
-    destfile = fa_path,
-    mode     = "wb"
-  )
-}
-
-#register typeface
-register_font(
-  name  = "FontAwesome7Solid",
-  plain = fa_path
+#register semibold weight for SS3
+systemfonts::register_variant(
+  name   = "Source Sans 3 SemiBold",
+  family = "Source Sans 3",
+  weight = "semibold"
 )
 
 #set default options for interactive plots
@@ -265,14 +252,7 @@ v_nhe_sources <- health_spending[["df_nhe_sources"]] |>
     panel.grid.minor = element_blank(),
     panel.grid.major.y = element_blank(),
     axis.text.x = element_blank(),
-    axis.text.y = element_text(size = 45),
-    strip.text =
-      element_text(
-        family = "Source Sans 3 SemiBold",
-        color = ff_colors$scales$steel[["900"]],
-        size = 50,
-        hjust = 0
-      )
+    axis.text.y = element_text(size = 45)
   )
 
 girafe(
@@ -310,10 +290,6 @@ v_insurance <- health_spending[["df_insurance"]] |>
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]]
   ) +
-  # facet_wrap(
-  #   ~fct_reorder(sub_category, value, .desc = TRUE),
-  #   ncol = 1, scales = "free_y"
-  # ) +
   facet_wrap_interactive(
     vars(sub_category = fct_reorder(sub_category, value, .desc = TRUE)),
     ncol = 1,
