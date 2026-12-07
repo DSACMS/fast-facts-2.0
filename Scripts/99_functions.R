@@ -1695,8 +1695,13 @@ plot_medicaid_enrollment <- function(data, label_size, facet = FALSE) {
           period_type,
           ": ",
           data_year,
-          "\nBeneficiaries: ",
-          label_comma()(value)
+          "\n",
+          sub_category,
+          " Beneficiaries: ",
+          label_number(
+            accuracy = .1,
+            scale_cut = cut_short_scale()
+          )(value)
         )
       ),
       size = 12,

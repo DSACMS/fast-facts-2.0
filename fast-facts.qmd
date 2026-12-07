@@ -520,7 +520,11 @@ v_medicare_trend <- medicare[["df_medicare_trend"]] |>
   mutate(
     enrollment_tooltip = paste0(
       period_type, ": ", data_year,
-      "\n", sub_category, " Beneficiaries: ", label_comma()(value)
+      "\n", sub_category, " Beneficiaries: ", 
+      label_number(
+        accuracy = .1,
+        scale_cut = cut_short_scale()
+      )(value)
     )
   ) |>
   ggplot(aes(data_year, value, group = sub_category, fill = fill_color, color = fill_color)) +
@@ -647,7 +651,11 @@ v_medicare_disagg_trend <- medicare[["df_medicare_disagg_trend"]] |>
     aes(
       tooltip = paste0(
         period_type, ": ", data_year,
-        "\n", sub_category, " Beneficiaries: ", label_comma()(value)
+        "\n", sub_category, " Beneficiaries: ", 
+        label_number(
+          accuracy = .1,
+          scale_cut = cut_short_scale()
+        )(value)
       ),
       data_id = sub_category
     ),
