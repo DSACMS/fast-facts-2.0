@@ -648,9 +648,9 @@ v_medicare_util <- medicare[["df_medicare_util"]] |>
     segment.size = 2,
     size = 18
   ) +
-  geom_point(aes(shape = category), color = "white", size = 20, alpha = 1) +
   geom_point_interactive(
     aes(
+      shape = category,
       tooltip = paste0(
         period_type, ": ", data_year,
         "\nCategory: ", category,
@@ -665,19 +665,20 @@ v_medicare_util <- medicare[["df_medicare_util"]] |>
           accuracy = 0.1
         )(payments)
       ),
-      data_id = data_year
+      data_id = category
     ),
-    size = 12,
-    alpha = 0
+    color = "white",
+    size = 20
   ) +
-  scale_fill_manual(
+  scale_fill_manual_interactive(
+    data_id = function(breaks) as.character(breaks),
     values = c(
-      ff_colors$scales$cobolt[["300"]],
-      ff_colors$scales$cobolt[["700"]],
-      ff_colors$scales$cobolt[["500"]]
+      "Part A" = ff_colors$scales$cobolt[["300"]],
+      "Part B" = ff_colors$scales$cobolt[["700"]],
+      "Total (A and B)" = ff_colors$scales$cobolt[["500"]]
     )
   ) +
-  scale_shape_manual(values = c(21, 23, 22)) +
+  scale_shape_manual(values = c("Part A" = 21, "Part B" = 23, "Total (A and B)" = 22)) +
   scale_x_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   scale_y_continuous(
     labels = label_number(prefix = "$", scale_cut = cut_short_scale()),
@@ -697,7 +698,14 @@ v_medicare_util <- medicare[["df_medicare_util"]] |>
     axis.title = element_text(face = "bold")
   )
 
-girafe(ggobj = v_medicare_util)
+girafe(
+  ggobj = v_medicare_util,
+  options = list(
+    opts_hover(css = "fill:black;stroke:white;", linked = TRUE),
+    opts_hover_key(css = "fill:black;stroke:white;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ### Column
