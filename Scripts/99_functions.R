@@ -1500,7 +1500,8 @@ geom_text_repel_with_connectors <- function(...) {
   layer <- ggiraph::geom_text_repel_interactive(...)
   parent_geom <- layer$geom
   layer$geom <- ggplot2::ggproto(
-    NULL, parent_geom,
+    NULL,
+    parent_geom,
     draw_panel = function(...) {
       tree <- parent_geom$draw_panel(...)
       class(tree) <- c("ff_interactive_repel_tree", class(tree))
@@ -1513,7 +1514,11 @@ geom_text_repel_with_connectors <- function(...) {
 makeContent.ff_interactive_repel_tree <- function(x) {
   tree <- NextMethod()
   # ggrepel names both the label and its connector with the source row index.
-  connectors <- grep("^segmentrepelgrob[0-9]+$", names(tree$children), value = TRUE)
+  connectors <- grep(
+    "^segmentrepelgrob[0-9]+$",
+    names(tree$children),
+    value = TRUE
+  )
   for (name in connectors) {
     row <- as.integer(sub("^segmentrepelgrob", "", name))
     curve <- tree$children[[name]]
@@ -1548,7 +1553,13 @@ makeContent.ff_interactive_repel_tree <- function(x) {
 plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
   data |>
     filter(metric_lab == .env$metric) |>
-    ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
+    ggplot(aes(
+      data_year,
+      value,
+      group = ln_group,
+      fill = fill_color,
+      color = fill_color
+    )) +
     geom_blank(aes(y = value * 1.1)) +
     geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
     ggiraph::geom_area_interactive(aes(data_id = sub_category), alpha = .2) +
@@ -1560,12 +1571,18 @@ plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
     ) +
     ggiraph::geom_point_interactive(
       aes(y = val_pt, data_id = sub_category),
-      na.rm = TRUE) +
+      na.rm = TRUE
+    ) +
     ggiraph::geom_point_interactive(
       aes(
         tooltip = paste0(
-          period_type, ": ", data_year,
-          "\n", .env$tooltip_label, ": ", label_currency()(value)
+          period_type,
+          ": ",
+          data_year,
+          "\n",
+          .env$tooltip_label,
+          ": ",
+          label_currency()(value)
         ),
         data_id = sub_category
       ),
@@ -1574,8 +1591,11 @@ plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
     ) +
     ggiraph::geom_text_interactive(
       aes(label = lab_val, data_id = sub_category),
-      vjust = -1, hjust = label_hjust, na.rm = TRUE,
-      family = "Source Sans 3", size = 8,
+      vjust = -1,
+      hjust = label_hjust,
+      na.rm = TRUE,
+      family = "Source Sans 3",
+      size = 8,
       color = ff_colors$elements[["annotation"]]
     ) +
     ggiraph::facet_wrap_interactive(
@@ -1595,12 +1615,11 @@ plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
       )
     ) +
     scale_x_continuous(
-      breaks =
-        range(
-          unique(data$data_year),
-          na.rm = TRUE
-        ),
-        expand = expansion(mult = c(0.1, 0.1))
+      breaks = range(
+        unique(data$data_year),
+        na.rm = TRUE
+      ),
+      expand = expansion(mult = c(0.1, 0.1))
     ) +
     scale_y_continuous(expand = c(.001, .001)) +
     scale_fill_identity() +
@@ -1610,14 +1629,111 @@ plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
     theme_minimal(base_family = "Source Sans 3", base_size = 28) +
     theme(
       legend.position = "none",
-      strip.text =
-        ggiraph::element_text_interactive(
-          color = ff_colors$elements[["title"]],
-          face = "bold",
-          hjust = 0
-        ),
+      strip.text = ggiraph::element_text_interactive(
+        color = ff_colors$elements[["title"]],
+        face = "bold",
+        hjust = 0
+      ),
       axis.text.y = element_blank(),
       panel.grid = element_blank(),
       panel.spacing = grid::unit(5, "lines")
     )
+}
+
+
+# Medicaid enrollment charts --------------------------------------------
+
+#' Plot annual Medicaid and CHIP enrollment
+#'
+#' Draws an interactive enrollment trend with labeled first and last years
+#' and minor ticks for the intervening years. Faceted plots use a common
+#' year range so series with earlier reporting cutoffs end before the last
+#' tick.
+#'
+#' @param data The processed total or disaggregated Medicaid enrollment
+#'   data frame (`df_medicaid_trend` or `df_medicaid_disagg_trend`).
+#' @param label_size Numeric size of the endpoint value labels.
+#' @param facet Logical. If `TRUE`, draw one panel per subpopulation in a
+#'   single row, ordered by the latest enrollment value.
+#' @return A ggplot object with interactive layers, ready for
+#'   `ggiraph::girafe()`.
+plot_medicaid_enrollment <- function(data, label_size, facet = FALSE) {
+  year_range <- range(data$data_year, na.rm = TRUE)
+
+  plot <- ggplot(
+    data,
+    aes(
+      data_year,
+      value,
+      group = sub_category,
+      fill = fill_color,
+      color = fill_color
+    )
+  ) +
+    geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
+    ggiraph::geom_area_interactive(aes(data_id = sub_category), alpha = .4) +
+    ggiraph::geom_line_interactive(aes(data_id = sub_category)) +
+    geom_point(aes(y = val_pt), color = "white", na.rm = TRUE) +
+    ggiraph::geom_point_interactive(
+      aes(y = val_pt, data_id = sub_category),
+      na.rm = TRUE
+    ) +
+    ggiraph::geom_text_interactive(
+      aes(label = lab_val, data_id = sub_category),
+      vjust = -1,
+      na.rm = TRUE,
+      family = "Source Sans 3",
+      size = label_size,
+      color = ff_colors$elements[["annotation"]]
+    ) +
+    ggiraph::geom_point_interactive(
+      aes(
+        data_id = sub_category,
+        tooltip = paste0(
+          period_type,
+          ": ",
+          data_year,
+          "\nBeneficiaries: ",
+          label_comma()(value)
+        )
+      ),
+      size = 12,
+      alpha = 0,
+      na.rm = TRUE
+    ) +
+    scale_x_continuous(
+      breaks = year_range,
+      minor_breaks = seq(year_range[1], year_range[2]),
+      guide = guide_axis(minor.ticks = TRUE)
+    ) +
+    scale_y_continuous(expand = c(.001, .001)) +
+    scale_color_identity() +
+    scale_fill_identity() +
+    coord_cartesian(clip = "off") +
+    labs(x = NULL, y = NULL) +
+    theme_minimal(base_size = 35, base_family = "Source Sans 3") +
+    theme(
+      legend.position = "none",
+      strip.text.x = ggiraph::element_text_interactive(
+        color = ff_colors$elements[["title"]],
+        face = "bold"
+      ),
+      strip.placement = "outside",
+      axis.text.y = element_blank(),
+      axis.ticks.x = element_line(color = "gray60"),
+      axis.minor.ticks.x.bottom = element_line(color = "gray60"),
+      panel.grid = element_blank(),
+      panel.spacing = grid::unit(5, "lines")
+    )
+
+  if (facet) {
+    plot <- plot +
+      ggiraph::facet_wrap_interactive(
+        vars(sub_category = fct_reorder2(sub_category, data_year, value)),
+        nrow = 1,
+        labeller = ggiraph::labeller_interactive(aes(data_id = sub_category))
+      )
+  }
+
+  plot
 }
