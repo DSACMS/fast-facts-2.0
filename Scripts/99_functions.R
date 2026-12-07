@@ -1525,3 +1525,99 @@ makeContent.ff_interactive_repel_tree <- function(x) {
   }
   tree
 }
+
+
+# Cost-sharing charts -----------------------------------------------------
+
+#' Plot annual Medicare cost-sharing trends
+#'
+#' Draws a one-row faceted area chart for a single metric. Each facet label
+#' shares its hover ID with the corresponding series, endpoint labels, and
+#' year-and-amount tooltips.
+#'
+#' @param data The processed cost-sharing trends data frame (`df_cs_trend`).
+#'   Pass all metrics to use the same year range across cards.
+#' @param metric A single value from `data$metric_lab` identifying the metric
+#'   to plot.
+#' @param tooltip_label A character string shown before the dollar amount in
+#'   each tooltip.
+#' @param label_hjust Numeric horizontal justification for the endpoint value
+#'   labels. Defaults to `0.5` (centered).
+#' @return A ggplot object with interactive layers, ready for
+#'   `ggiraph::girafe()`.
+plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
+  data |>
+    filter(metric_lab == .env$metric) |>
+    ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
+    geom_blank(aes(y = value * 1.1)) +
+    geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
+    ggiraph::geom_area_interactive(aes(data_id = sub_category), alpha = .2) +
+    ggiraph::geom_line_interactive(aes(data_id = sub_category)) +
+    geom_point(
+      aes(y = val_pt),
+      color = "white",
+      na.rm = TRUE
+    ) +
+    ggiraph::geom_point_interactive(
+      aes(y = val_pt, data_id = sub_category),
+      na.rm = TRUE) +
+    ggiraph::geom_point_interactive(
+      aes(
+        tooltip = paste0(
+          period_type, ": ", data_year,
+          "\n", .env$tooltip_label, ": ", label_currency()(value)
+        ),
+        data_id = sub_category
+      ),
+      size = 12,
+      alpha = 0
+    ) +
+    ggiraph::geom_text_interactive(
+      aes(label = lab_val, data_id = sub_category),
+      vjust = -1, hjust = label_hjust, na.rm = TRUE,
+      family = "Source Sans 3", size = 8,
+      color = ff_colors$elements[["annotation"]]
+    ) +
+    ggiraph::facet_wrap_interactive(
+      vars(sub_category),
+      nrow = 1,
+      labeller = labeller(
+        sub_category = ggiraph::labeller_interactive(
+          aes(
+            data_id = sub_category,
+            label = str_replace_all(
+              str_replace_all(sub_category, fixed("<br>"), "\n"),
+              fixed("*"),
+              ""
+            )
+          )
+        )
+      )
+    ) +
+    scale_x_continuous(
+      breaks =
+        range(
+          unique(data$data_year),
+          na.rm = TRUE
+        ),
+        expand = expansion(mult = c(0.1, 0.1))
+    ) +
+    scale_y_continuous(expand = c(.001, .001)) +
+    scale_fill_identity() +
+    scale_color_identity() +
+    coord_cartesian(clip = "off") +
+    labs(x = NULL, y = NULL) +
+    theme_minimal(base_family = "Source Sans 3", base_size = 28) +
+    theme(
+      legend.position = "none",
+      strip.text =
+        ggiraph::element_text_interactive(
+          color = ff_colors$elements[["title"]],
+          face = "bold",
+          hjust = 0
+        ),
+      axis.text.y = element_blank(),
+      panel.grid = element_blank(),
+      panel.spacing = grid::unit(5, "lines")
+    )
+}
