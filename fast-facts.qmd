@@ -1286,49 +1286,12 @@ Medicaid & CHIP Expenditures <br> `r medicaid$year[["medicaid_payments"]]`
 #| fig-width: 15
 #| fig-height: 5
 
-medicaid[["df_medicaid_trend"]] |> 
-  ggplot(
-    aes(
-      data_year, value,
-      group = sub_category,
-      fill = fill_color, color = fill_color
-    )
-  ) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .4) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 12,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  scale_x_continuous(
-    breaks = range(medicaid[["df_medicaid_trend"]]$data_year),
-    minor_breaks = seq(min(medicaid[["df_medicaid_trend"]]$data_year), max(medicaid[["df_medicaid_trend"]]$data_year)),
-    guide = guide_axis(minor.ticks = TRUE)
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_color_identity() +
-  scale_fill_identity() +
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_size = 35, base_family = "Source Sans 3") +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_text(
-        color = ff_colors$elements[["title"]],
-        face = "bold"
-      ),
-    strip.placement = "outside",
-    axis.text.y = element_blank(),
-    axis.ticks.x = element_line(color = "gray60"),
-    axis.minor.ticks.x.bottom = element_line(color = "gray60"),
-    panel.grid = element_blank(),
-    panel.spacing = unit(2.5, "lines")
-  )
+girafe(
+  ggobj = plot_medicaid_enrollment(
+    medicaid[["df_medicaid_trend"]], label_size = 12
+  ),
+  options = list(opts_hover(css = "cursor:pointer;"))
+)
 ```
 
 #### Row
@@ -1348,51 +1311,15 @@ medicaid[["df_medicaid_trend"]] |>
 #| fig-width: 17
 #| fig-height: 5
 
-medicaid[["df_medicaid_disagg_trend"]] |> 
-  ggplot(
-    aes(
-      data_year, value,
-      group = sub_category,
-      fill = fill_color, color = fill_color
-    )
-  ) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .4) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 11,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(. ~ fct_reorder2(sub_category, data_year, value), switch = "y") +
-  scale_x_continuous(
-    breaks = range(medicaid[["df_medicaid_disagg_trend"]]$data_year),
-    minor_breaks = seq(min(medicaid[["df_medicaid_disagg_trend"]]$data_year), max(medicaid[["df_medicaid_disagg_trend"]]$data_year)),
-    guide = guide_axis(minor.ticks = TRUE)
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_color_identity() +
-  scale_fill_identity() +
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_size = 35, base_family = "Source Sans 3") +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_text(
-        color = ff_colors$elements[["title"]],
-        face = "bold"
-      ),
-    strip.placement = "outside",
-    axis.text.y = element_blank(),
-    axis.ticks.x = element_line(color = "gray60"),
-    axis.minor.ticks.x.bottom = element_line(color = "gray60"),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
+girafe(
+  ggobj = plot_medicaid_enrollment(
+    medicaid[["df_medicaid_disagg_trend"]], label_size = 11, facet = TRUE
+  ),
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
   )
-
+)
 ```
 
 ### Column {width="50%"}
