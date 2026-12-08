@@ -1562,6 +1562,24 @@ plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
     )) +
     geom_blank(aes(y = value * 1.1)) +
     geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
+    annotate(
+      "rect",
+      xmin = 2021,
+      xmax = 2023.4,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = "grey70",
+      alpha = 0.35
+    ) +
+    # annotate(
+    #   "text",
+    #   x = 2021.7,
+    #   y = Inf,
+    #   label = "COVID-19 period",
+    #   vjust = 1.5,
+    #   colour = "grey30",
+    #   size = 30 / .pt,
+    # ) +
     ggiraph::geom_area_interactive(aes(data_id = sub_category), alpha = .2) +
     geom_line(color = "white") +
     ggiraph::geom_line_interactive(aes(data_id = sub_category)) +
@@ -1672,6 +1690,24 @@ plot_medicaid_enrollment <- function(data, label_size, facet = FALSE) {
     )
   ) +
     geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
+    annotate(
+      "rect",
+      xmin = 2020,
+      xmax = 2023.4,
+      ymin = -Inf,
+      ymax = Inf,
+      fill = "grey70",
+      alpha = 0.35
+    ) +
+    #   annotate(
+    #   "text",
+    #   x = 2021.7,
+    #   y = Inf,
+    #   label = "COVID-19 period",
+    #   vjust = 1.5,
+    #   colour = "grey30",
+    #   size = 30/.pt,
+    # ) +
     ggiraph::geom_area_interactive(aes(data_id = sub_category), alpha = .4) +
     geom_line(color = "white") +
     ggiraph::geom_line_interactive(aes(data_id = sub_category)) +
