@@ -120,6 +120,12 @@ body,
   font-family: "Source Sans 3", system-ui, sans-serif;
 }
 
+// Match the browser's font weight to the SemiBold face used for SVG layout.
+svg text[font-family="Source Sans 3 SemiBold"] {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-weight: 600;
+}
+
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: "Source Sans 3", system-ui, sans-serif;
@@ -325,6 +331,35 @@ h1, h2, h3, h4, h5, h6,
 
     .quarto-dashboard-img-contain {
       display: block;
+    }
+
+    // Give girafe's inner wrapper a definite height within the card.
+    .card-body:has(.girafe.html-widget),
+    .cell-output-display:has(> .girafe.html-widget),
+    .girafe.html-widget {
+      min-height: 0;
+    }
+
+    .cell-output-display:has(> .girafe.html-widget) {
+      position: relative;
+      flex: 1 1 0;
+    }
+
+    .cell-output-display > .girafe.html-widget {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+
+      .girafe_container_std {
+        width: 100%;
+        height: 100%;
+      }
+
+      svg.ggiraph-svg {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
     }
   }
 }

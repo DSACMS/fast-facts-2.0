@@ -4,7 +4,7 @@
 # REF ID:   4b4e2514
 # LICENSE:  MIT
 # DATE:     2026-03-20
-# UPDATED:  2026-12-01
+# UPDATED:  2026-12-04
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -89,7 +89,16 @@ df_nhe_pc <- df_ff |>
     val_pt = case_when(data_year %in% range(data_year) ~ value),
     lab_val = case_when(data_year %in% range(data_year) ~ value_fmt),
   ) |>
-  select(category, sub_category, data_year, value, fill_color, val_pt, lab_val)
+  select(
+    category,
+    sub_category,
+    period_type,
+    data_year,
+    value,
+    fill_color,
+    val_pt,
+    lab_val
+  )
 
 #other NHE subcategories
 df_nhe_sources <- df_ff |>
@@ -351,11 +360,18 @@ df_medicare_trend <- df_ff |>
     sub_category %in%
       c("Original Medicare Enrollment", "MA & Other Health Plan Enrollment")
   ) |>
-  select(sub_category, data_year, value, is_latest, source_origin) |>
+  select(
+    sub_category,
+    period_type,
+    data_year,
+    value,
+    is_latest,
+    source_origin
+  ) |>
   mutate(
     sub_category = sub_category |>
-      str_extract("MA|Orig") |>
-      tolower()
+      str_extract("MA|Original Medicare") |>
+      str_replace("MA", "Medicare Advantage")
   )
 
 df_medicare_trend <- df_medicare_trend |>
@@ -375,17 +391,12 @@ df_medicare_trend <- df_medicare_trend |>
         )
     ),
     lab_cat = case_when(data_year == 2016 ~ sub_category),
-    lab_cat = recode_values(
-      lab_cat,
-      "orig" ~ "Original Medicare",
-      "ma" ~ "Medicare Advantage"
-    ),
     lab_cat_pos = case_when(
-      !is.na(lab_cat) & sub_category == "orig" ~ value + 5e6,
-      !is.na(lab_cat) & sub_category == "ma" ~ value - 5e6
+      !is.na(lab_cat) & sub_category == "Original Medicare" ~ value + 5e6,
+      !is.na(lab_cat) & sub_category == "Medicare Advantage" ~ value - 5e6
     ),
     fill_color = ifelse(
-      sub_category == "orig",
+      sub_category == "Original Medicare",
       ff_colors$scales$cobolt[["300"]],
       ff_colors$scales$cobolt[["900"]]
     )
@@ -407,10 +418,10 @@ df_medicare_ribbon <- df_medicare_trend |>
   select(data_year, sub_category, value) |>
   pivot_wider(names_from = sub_category, values_from = value) |>
   mutate(
-    ymin = pmin(ma, orig),
-    ymax = pmax(ma, orig)
+    ymin = pmin(`Medicare Advantage`, `Original Medicare`),
+    ymax = pmax(`Medicare Advantage`, `Original Medicare`)
   ) |>
-  select(-c(ma, orig))
+  select(-c(`Medicare Advantage`, `Original Medicare`))
 
 #clean up labeling for years in plot
 plot_years <- unique(df_medicare_trend$data_year)
@@ -462,6 +473,7 @@ df_part_d <- df_part_d |>
   select(
     group,
     sub_category,
+    period_type,
     data_year,
     value,
     end_point,
@@ -570,6 +582,7 @@ df_medicare_util <- df_medicare_util |>
     category,
     sub_category,
     metric,
+    period_type,
     data_year,
     value,
     is_latest,
@@ -590,12 +603,13 @@ df_medicare_util <- df_medicare_util |>
 #pull HHA year to add to caption if needed
 v_hha_yr <- df_medicare_util |>
   filter(sub_category == "Home Health Agency") |>
-  pull(data_year)
+  unite("year", c(period_type, data_year), sep = " ") |>
+  pull(year)
 
 #add caption if HHA is a different year than Fast Facts
 v_hha_caption <- ifelse(
   length(unique(df_medicare_util$data_year)) > 1,
-  str_glue("Note: Values for Home Health Agency are for CY {v_hha_yr}"),
+  str_glue("Note: Values for Home Health Agency are for {v_hha_yr}"),
   NULL
 )
 
@@ -875,7 +889,16 @@ write_rds(medicaid, "Dataout/medicaid.rds")
 #subset data for cost sharing data
 df_cs_trend <- df_ff |>
   filter(topic == "Cost Sharing") |>
-  select(topic, category, sub_category, metric, data_year, value, bound)
+  select(
+    topic,
+    category,
+    sub_category,
+    metric,
+    period_type,
+    data_year,
+    value,
+    bound
+  )
 
 #create necessary fields for viz
 df_cs_trend <- df_cs_trend |>

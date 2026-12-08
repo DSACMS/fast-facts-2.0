@@ -37,26 +37,32 @@ library(ggrepel)
 library(waffle)
 library(gt, warn.conflicts = FALSE)
 library(gtExtras)
+library(ggiraph)
 
-#add colors
-source("Scripts/98_color_system.R")
+#load shared functions and colors
+source("Scripts/99_functions.R")
 
-# Register the OTF font used for pictograms
-fa_path <- "assets/FontAwesome7Free-Solid-900.otf"
+#register semibold weight for SS3
+systemfonts::register_variant(
+  name   = "Source Sans 3 SemiBold",
+  family = "Source Sans 3",
+  weight = "semibold"
+)
 
-#if it doesn't exist, download it
-if (!file.exists(fa_path)) {
-  dir.create(dirname(fa_path), recursive = TRUE, showWarnings = FALSE)
-  download.file(
-    url      = "https://github.com/FortAwesome/Font-Awesome/raw/6.x/otfs/Font%20Awesome%206%20Free-Solid-900.otf",
-    destfile = fa_path,
-    mode     = "wb"
-  )
-}
-
-register_font(
-  name  = "FontAwesome7Solid",
-  plain = fa_path
+#set default options for interactive plots
+set_girafe_defaults(
+    opts_sizing  = opts_sizing(rescale = TRUE),
+    opts_toolbar = opts_toolbar(hidden = c("saveaspng","fullscreen")),
+    opts_tooltip = opts_tooltip(
+      css = paste(
+        "background:#ffffff;",
+        "color:#333333;",
+        "padding:8px 10px;",
+        "border:1px solid #cccccc;",
+        "border-radius:4px;",
+        "font-family:'Source Sans 3';"
+      )
+    )
 )
 
 #load each dataset needed for each tab, stored in a list element
@@ -147,12 +153,23 @@ health_spending[["df_nhe_gdp_share"]] |>
 #| fig-width: 8
 #| fig-height: 8
 
-health_spending[["df_nhe_pc"]] |> 
+v_per_capita <- health_spending[["df_nhe_pc"]] |> 
   ggplot(aes(data_year, value, fill = fill_color, color = fill_color)) +
   geom_blank(aes(y = value * 1.1)) +
   geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
   geom_area(alpha = .2) +
   geom_line() +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\nSpend per capita: ", label_currency()(value)
+      ),
+      data_id = data_year
+    ),
+    size = 12,
+    alpha = 0
+  ) +
   geom_point(aes(y = val_pt), na.rm = TRUE) +
   geom_text(
     aes(label = lab_val),
@@ -173,7 +190,10 @@ health_spending[["df_nhe_pc"]] |>
   scale_color_identity() + 
   coord_cartesian(clip = "off") +
   labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 50) +
+  theme_minimal(
+    base_size = 50,
+    base_family = "Source Sans 3"
+    ) +
   theme(
     legend.position = "none",
     strip.text =
@@ -186,6 +206,8 @@ health_spending[["df_nhe_pc"]] |>
     panel.grid = element_blank(),
     panel.spacing = unit(5, "lines")
   )
+
+girafe(ggobj = v_per_capita)
 
 ```
 
@@ -205,12 +227,14 @@ health_spending[["df_nhe_pc"]] |>
 #| fig-width: 24
 #| fig-height: 10
 
-health_spending[["df_nhe_sources"]] |> 
+v_nhe_sources <- health_spending[["df_nhe_sources"]] |> 
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col() +
-  geom_text(
-    aes(label = value_format),
+  geom_col_interactive(
+    aes(data_id = sub_category)
+    ) +
+  geom_text_interactive(
+    aes(label = value_format, data_id = sub_category),
     hjust = -.1,
     family = "Source Sans 3",
     size = 18,
@@ -228,15 +252,16 @@ health_spending[["df_nhe_sources"]] |>
     panel.grid.minor = element_blank(),
     panel.grid.major.y = element_blank(),
     axis.text.x = element_blank(),
-    axis.text.y = element_text(size = 45),
-    strip.text =
-      element_text(
-        family = "Source Sans 3 SemiBold",
-        color = ff_colors$scales$steel[["900"]],
-        size = 50,
-        hjust = 0
-      )
+    axis.text.y = element_text(size = 45)
   )
+
+girafe(
+  ggobj = v_nhe_sources,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 
 ```
 
@@ -255,19 +280,23 @@ health_spending[["df_nhe_sources"]] |>
 #| out.height: "100%"
 #| fig-width: 9
 
-health_spending[["df_insurance"]] |>
+v_insurance <- health_spending[["df_insurance"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.3)) +
-  geom_col() +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = sub_category)) +
+  geom_text_interactive(
+    aes(label = value_fmt, data_id = sub_category),
     hjust = -.2, size = 8,
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]]
   ) +
-  facet_wrap(
-    ~fct_reorder(sub_category, value, .desc = TRUE),
-    ncol = 1, scales = "free_y"
+  facet_wrap_interactive(
+    vars(sub_category = fct_reorder(sub_category, value, .desc = TRUE)),
+    ncol = 1,
+    scales = "free_y",
+    labeller = labeller(
+      sub_category = labeller_interactive(aes(data_id = sub_category))
+    )
   ) +
   scale_x_continuous(expand = c(.005, .005)) +
   scale_fill_identity() +
@@ -285,6 +314,14 @@ health_spending[["df_insurance"]] |>
     panel.spacing = unit(0, "lines"),
     panel.grid = element_blank()
   )
+
+girafe(
+  ggobj = v_insurance, 
+    options = list(
+    opts_hover(css = "cursor:pointer;", linked = TRUE),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ### Column
@@ -305,20 +342,30 @@ health_spending[["df_insurance"]] |>
 #| fig-width: 8
 #| fig-height: 8
 
-health_spending[["df_spend"]] |>
+spend_data <- health_spending[["df_spend"]]
+spend_categories <- levels(spend_data$category)
+
+v_spend <- spend_data |>
+  mutate(bar_id = paste("bar", match(category, spend_categories), row_number(), sep = "-")) |>
   ggplot(aes(value, sub_category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = bar_id), width = .8) +
+  geom_text_interactive(
+    aes(label = value_fmt, data_id = bar_id),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     size = 18/.pt,
     hjust = -.1
   ) +
-  facet_wrap(
-    ~fct_rev(category), ncol = 1,
-    scales = "free_y", space = "free_y"
+  facet_wrap_interactive(
+    vars(category = fct_rev(category)),
+    ncol = 1,
+    scales = "free_y", space = "free_y",
+    labeller = labeller(
+      category = labeller_interactive(
+        aes(data_id = paste0("strip-", match(category, spend_categories)))
+      )
+    )
   ) +
   scale_x_continuous(expand = c(.005, .005)) +
   scale_fill_identity() +
@@ -334,13 +381,44 @@ health_spending[["df_spend"]] |>
     axis.text.x = element_blank(),
     axis.text.y = element_text(size = 18),
     strip.text =
-      element_text(
+      element_text_interactive(
         family = "Source Sans 3 SemiBold",
         color = ff_colors$scales$steel[["900"]],
         # size = 22,
         hjust = 0
       )
   )
+
+girafe(
+  ggobj = v_spend,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+) |>
+  htmlwidgets::onRender("
+    function(el) {
+      const svg = el.querySelector('svg.ggiraph-svg');
+      let activeStrip = null;
+
+      // ggiraph keeps the bar and its value label active by their shared ID.
+      // Also keep their parent strip active, leaving sibling bars dimmed.
+      function updateStrip(target) {
+        const bar = target?.closest?.('[data-id^=bar-]');
+        const category = bar?.getAttribute('data-id').split('-')[1];
+        const strip = category && svg.querySelector(`[data-id='strip-${category}']`);
+        if (activeStrip) activeStrip.style.removeProperty('opacity');
+        if (strip) strip.style.opacity = '1';
+        activeStrip = strip;
+      }
+
+      svg.querySelectorAll('[data-id^=strip-]').forEach(strip => {
+        strip.style.pointerEvents = 'none';
+      });
+      svg.addEventListener('pointerover', event => updateStrip(event.target));
+      svg.addEventListener('pointerout', event => updateStrip(event.relatedTarget));
+    }
+  ")
 ```
 
 ## Row {.no-title height="5%"}
@@ -414,7 +492,17 @@ Medicare Part D Beneficiaries <br> `r medicare$years[["medicare_part_d_enrollmen
 #| fig-width: 16
 #| fig-height: 8
 
-medicare[["df_medicare_trend"]]  |> 
+v_medicare_trend <- medicare[["df_medicare_trend"]] |>
+  mutate(
+    enrollment_tooltip = paste0(
+      period_type, ": ", data_year,
+      "\n", sub_category, " Beneficiaries: ", 
+      label_number(
+        accuracy = .1,
+        scale_cut = cut_short_scale()
+      )(value)
+    )
+  ) |>
   ggplot(aes(data_year, value, group = sub_category, fill = fill_color, color = fill_color)) +
   geom_blank(aes(y = value * 1.1)) +
   geom_ribbon(
@@ -423,28 +511,37 @@ medicare[["df_medicare_trend"]]  |>
     inherit.aes = FALSE,
     fill = ff_colors$base["warmgray"], alpha = 0.2
   ) +
-  geom_line(
+  geom_line_interactive(
+    data = function(df) slice_max(df, data_year, n = 2, by = sub_category),
+    aes(data_id = sub_category),
     linetype = 'dotted',
     linewidth = 2.5
   ) +
-  geom_line(
-    data = medicare[["df_medicare_trend"]]  |> filter(data_year != 2025),
+  geom_line_interactive(
+    data = function(df) filter(df, data_year != max(data_year)),
+    aes(data_id = sub_category),
     linewidth = 3
   ) +
-  geom_text(
-    aes(y = lab_pos, label = end_labs),  
+  geom_point_interactive(
+    aes(tooltip = enrollment_tooltip, data_id = sub_category),
+    size = 12,
+    alpha = 0
+  ) +
+  geom_text_interactive(
+    aes(y = lab_pos, label = end_labs, data_id = sub_category),
     color = ff_colors$elements[["annotation"]],
     hjust = .1, na.rm = TRUE,
     family = "Source Sans 3"
   ) + 
-  geom_label(
-    aes(y = lab_cat_pos, label = lab_cat), 
+  geom_label_interactive(
+    aes(y = lab_cat_pos, label = lab_cat, data_id = sub_category),
     color = "white",
     na.rm = TRUE, hjust = .3,
     family = "Source Sans 3 SemiBold"
   ) +
-  geom_point(
-    aes(y = end_pt), na.rm = TRUE,
+  geom_point_interactive(
+    aes(y = end_pt, tooltip = enrollment_tooltip, data_id = sub_category),
+    na.rm = TRUE,
     shape = 21, size = 8, color = "white",
     stroke = 5 
   ) +
@@ -479,6 +576,14 @@ medicare[["df_medicare_trend"]]  |>
     panel.grid.major.x = element_blank(),
     axis.ticks.x = element_line(color = "gray80")
   )
+
+girafe(
+  ggobj = v_medicare_trend,
+  options = list(
+    opts_hover(css = "cursor:pointer;", linked = TRUE),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 
@@ -498,7 +603,7 @@ medicare[["df_medicare_trend"]]  |>
 #| fig-width: 24
 #| fig-height: 8
 
-medicare[["df_medicare_disagg_trend"]] |> 
+v_medicare_disagg_trend <- medicare[["df_medicare_disagg_trend"]] |>
   ggplot(
     aes(
       data_year, value,
@@ -507,16 +612,39 @@ medicare[["df_medicare_disagg_trend"]] |>
     )
   ) +
   geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .4) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
+  geom_area_interactive(aes(data_id = sub_category), alpha = .4) +
+  geom_line(color = "white") +
+  geom_line_interactive(aes(data_id = sub_category)) +
+  geom_point(aes(y = val_pt), color = "white", na.rm = TRUE) +
+  geom_point_interactive(aes(y = val_pt, data_id = sub_category), na.rm = TRUE) +
+  geom_text_interactive(
+    aes(label = lab_val, data_id = sub_category),
     vjust = -1, na.rm = TRUE,
     family = "Source Sans 3", size = 20,
     color = ff_colors$elements[["annotation"]]
   ) +
-  facet_grid(. ~ fct_reorder2(sub_category, data_year, value), switch = "y") +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, " Beneficiaries: ", 
+        label_number(
+          accuracy = .1,
+          scale_cut = cut_short_scale()
+        )(value)
+      ),
+      data_id = sub_category
+    ),
+    size = 12,
+    alpha = 0
+  ) +
+  facet_wrap_interactive(
+    vars(sub_category = fct_reorder2(sub_category, data_year, value)),
+    nrow = 1,
+    labeller = labeller(
+      sub_category = labeller_interactive(aes(data_id = sub_category))
+    )
+  ) +
   scale_x_continuous(
     breaks = range(medicare[["df_medicare_disagg_trend"]]$data_year),
     minor_breaks = 
@@ -537,11 +665,10 @@ medicare[["df_medicare_disagg_trend"]] |>
   theme_minimal(base_size = 80, , base_family = "Source Sans 3") +
   theme(
     legend.position = "none",
-    strip.text =
-      element_text(
-        color = ff_colors$elements[["title"]],
-        face = "bold"
-      ),
+    strip.text.x = element_text_interactive(
+      color = ff_colors$elements[["title"]],
+      face = "bold"
+    ),
     strip.placement = "outside",
     axis.text.y = element_blank(),
     plot.caption = element_text(size = 50, color = "#909090"),
@@ -550,6 +677,14 @@ medicare[["df_medicare_disagg_trend"]] |>
     panel.grid = element_blank(),
     panel.spacing = unit(6, "lines")
   ) 
+
+girafe(
+  ggobj = v_medicare_disagg_trend,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ### Column
@@ -572,10 +707,10 @@ medicare[["df_medicare_disagg_trend"]] |>
 #| fig-width: 22
 #| fig-height: 22
 
-medicare[["df_medicare_util"]] |>
-  ggplot(aes(persons_served, payments, fill = category)) +
-  geom_text_repel(
-    aes(label = sub_category),
+v_medicare_util <- medicare[["df_medicare_util"]] |>
+  ggplot(aes(persons_served, payments)) +
+  geom_text_repel_with_connectors(
+    aes(label = sub_category, data_id = category),
     point.padding = grid::unit(2, "mm"),
     box.padding = grid::unit(2, "mm"),
     point.size = 20,
@@ -586,17 +721,41 @@ medicare[["df_medicare_util"]] |>
     color = ff_colors$elements[["annotation"]],
     segment.color = ff_colors$elements[["annotation"]],
     segment.size = 2,
-    size = 18
+    size = 18,
+    show.legend = FALSE
   ) +
-  geom_point(aes(shape = category), color = "white", size = 20, alpha = 1) +
-  scale_fill_manual(
+  geom_point_interactive(
+    aes(
+      fill = category,
+      shape = category,
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\nCategory: ", category,
+        "\nSub-Category: ", sub_category,
+        "\nPersons Served: ", label_number(
+          scale_cut = cut_short_scale(),
+          accuracy = 0.1
+        )(persons_served),
+        "\nProgram Payments: ", label_number(
+          scale_cut = cut_short_scale(),
+          prefix = "$",
+          accuracy = 0.1
+        )(payments)
+      ),
+      data_id = category
+    ),
+    color = "white",
+    size = 20
+  ) +
+  scale_fill_manual_interactive(
+    data_id = function(breaks) as.character(breaks),
     values = c(
-      ff_colors$scales$cobolt[["300"]],
-      ff_colors$scales$cobolt[["700"]],
-      ff_colors$scales$cobolt[["500"]]
+      "Part A" = ff_colors$scales$cobolt[["300"]],
+      "Part B" = ff_colors$scales$cobolt[["700"]],
+      "Total (A and B)" = ff_colors$scales$cobolt[["500"]]
     )
   ) +
-  scale_shape_manual(values = c(21, 23, 22)) +
+  scale_shape_manual(values = c("Part A" = 21, "Part B" = 23, "Total (A and B)" = 22)) +
   scale_x_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   scale_y_continuous(
     labels = label_number(prefix = "$", scale_cut = cut_short_scale()),
@@ -615,6 +774,22 @@ medicare[["df_medicare_util"]] |>
     plot.caption = element_text(size = 45, color = "#909090"),
     axis.title = element_text(face = "bold")
   )
+
+girafe(
+  ggobj = v_medicare_util,
+  options = list(
+    opts_hover(
+      css = girafe_css(
+        css = "fill:black;stroke:white;",
+        text = sprintf("fill:%s;stroke:none;", ff_colors$elements[["annotation"]]),
+        line = sprintf("fill:none;stroke:%s;", ff_colors$elements[["annotation"]])
+      ),
+      linked = TRUE
+    ),
+    opts_hover_key(css = "fill:black;stroke:white;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ### Column
@@ -654,11 +829,26 @@ medicare[["df_medicare_util"]] |>
 #| fig-width: 26
 #| fig-height: 8
 
-medicare[["df_part_d_util"]] |>
+v_part_d_util <- medicare[["df_part_d_util"]] |>
   ggplot(aes(x = data_year, y = value, group = sub_category)) +
   geom_blank(aes(y = value * 1.2)) +
   geom_blank(aes(y = value * .8)) +
   geom_line(color = ff_colors$scales$cobolt[["700"]], linewidth = 3.5) +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, ": ", 
+        label_number(
+          scale_cut = cut_short_scale(),
+          accuracy = 0.1
+        )(value)
+      ),
+      data_id = data_year
+    ),
+    size = 12,
+    alpha = 0
+  ) +
   geom_point(
     aes(y = end_point), na.rm = TRUE, 
     color = ff_colors$scales$cobolt[["700"]], size = 10
@@ -693,6 +883,8 @@ medicare[["df_part_d_util"]] |>
     plot.title.position = "plot",
     plot.title = element_text(face = "bold")
   )
+
+girafe(ggobj = v_part_d_util)
 ```
 
 #### Row
@@ -710,11 +902,27 @@ medicare[["df_part_d_util"]] |>
 #| fig-width: 26
 #| fig-height: 8
 
-medicare[["df_part_d_exp"]] |>
+v_part_d_exp <- medicare[["df_part_d_exp"]] |>
   ggplot(aes(x = data_year, y = value, group = sub_category)) +
   geom_blank(aes(y = value * 1.2)) +
   geom_blank(aes(y = value * .8)) +
   geom_line(color = ff_colors$scales$cobolt[["700"]], linewidth = 3.5) +
+  geom_point_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, ": ", 
+        label_number(
+          scale_cut = cut_short_scale(),
+          prefix = "$",
+          accuracy = 0.1
+        )(value)
+      ),
+      data_id = data_year
+    ),
+    size = 12,
+    alpha = 0
+  ) +
   geom_point(
     aes(y = end_point), na.rm = TRUE, 
     color = ff_colors$scales$cobolt[["700"]], size = 10
@@ -749,6 +957,8 @@ medicare[["df_part_d_exp"]] |>
     plot.title.position = "plot",
     plot.title = element_text(face = "bold")
   )
+
+girafe(ggobj = v_part_d_exp)
 ```
 
 ## Row {.no-title height="5%"}
@@ -779,47 +989,17 @@ medicare[["df_part_d_exp"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Premiums") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, hjust = .7, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+cost_sharing_trend <- cost_sharing[["df_cs_trend"]]
+
+cost_sharing_hover <- list(
+  opts_hover(css = "cursor:pointer;"),
+  opts_hover_inv(css = "opacity:0.3;")
+)
+
+girafe(
+  ggobj = plot_cost_sharing(cost_sharing_trend, "Premiums", "Premium", label_hjust = .7),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -838,47 +1018,10 @@ cost_sharing[["df_cs_trend"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Deductibles") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+girafe(
+  ggobj = plot_cost_sharing(cost_sharing_trend, "Deductibles", "Deductible"),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -899,47 +1042,10 @@ cost_sharing[["df_cs_trend"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Part A Coinsurance") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+girafe(
+  ggobj = plot_cost_sharing(cost_sharing_trend, "Part A Coinsurance", "Daily coinsurance"),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -956,49 +1062,14 @@ cost_sharing[["df_cs_trend"]] |>
 #| fig-width: 14
 #| fig-height: 6
 
-v_outofpocket <- cost_sharing[["df_cs_trend"]] |> 
-  filter(metric_lab == "Part D Out-of-Pocket Threshold") |> 
-  ggplot(aes(data_year, value, group = ln_group, fill = fill_color, color = fill_color)) +
-  geom_blank(aes(y = value * 1.1)) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .2) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 8,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(~sub_category) +
-  scale_x_continuous(
-    breaks =
-      range(
-        unique(cost_sharing[["df_cs_trend"]]$data_year),
-        na.rm = TRUE
-      ),
-      expand = expansion(mult = c(0.1, 0.1))
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_fill_identity() + 
-  scale_color_identity() + 
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_family = "Source Sans 3", base_size = 28) +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_markdown(
-        color = ff_colors$elements[["title"]],
-        face = "bold",
-        hjust = 0
-      ),
-    axis.text.y = element_blank(),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
-  )
+v_outofpocket <- plot_cost_sharing(
+  cost_sharing_trend, "Part D Out-of-Pocket Threshold", "Out-of-pocket threshold"
+)
 
-v_outofpocket + plot_spacer() + plot_spacer()
+girafe(
+  ggobj = v_outofpocket + plot_spacer() + plot_spacer(),
+  options = cost_sharing_hover
+)
 
 ```
 
@@ -1060,12 +1131,12 @@ Medicare Institutional Providers <br> `r providers$years[["Institutional"]]`
 #| fig-width: 14
 #| fig-height: 14
 
-providers[["df_provider_noninst"]] |>
+v_provider_noninst <- providers[["df_provider_noninst"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_text_interactive(
+    aes(label = value_fmt, data_id = category),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     # size = 18,
@@ -1090,6 +1161,14 @@ providers[["df_provider_noninst"]] |>
       ),
   )
 
+girafe(
+  ggobj = v_provider_noninst,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+  )
+
 ```
 
 ### Column
@@ -1108,12 +1187,15 @@ providers[["df_provider_noninst"]] |>
 #| fig-width: 14
 #| fig-height: 14
 
-providers[["df_providers_dmepos"]] |>
+v_providers_dmepos <- providers[["df_providers_dmepos"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = category
+      ),
     family = "Source Sans 3",
     # size = 18,
     color = ff_colors$elements[["annotation"]],
@@ -1132,6 +1214,14 @@ providers[["df_providers_dmepos"]] |>
     panel.grid.major.y = element_blank(),
     axis.text.x = element_blank(),
     # axis.text.y = element_text(size = 50)
+  )
+
+girafe(
+  ggobj = v_providers_dmepos,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
   )
 ```
 
@@ -1152,12 +1242,15 @@ providers[["df_providers_dmepos"]] |>
 #| fig-width: 24
 #| fig-height: 14
 
-providers[["df_provider_inst"]] |>
+v_provider_inst <- providers[["df_provider_inst"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.1)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = category
+      ),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     size = 20,
@@ -1177,6 +1270,14 @@ providers[["df_provider_inst"]] |>
     axis.text.x = element_blank(),
     axis.text.y = element_text(size = 45),
   )
+
+girafe(
+  ggobj = v_provider_inst,
+    options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 
@@ -1196,12 +1297,15 @@ providers[["df_provider_inst"]] |>
 #| fig-width: 24
 #| fig-height: 8
 
-providers[["df_hospital_subset"]] |>
+v_hospital_subset <- providers[["df_hospital_subset"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.1)) +
-  geom_col(width = .8) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(aes(data_id = sub_category), width = .8) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = sub_category
+      ),
     family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     hjust = -.2
@@ -1220,6 +1324,14 @@ providers[["df_hospital_subset"]] |>
     axis.text.x = element_blank(),
     axis.text.y = element_text(size = 45),
   )
+
+girafe(
+  ggobj = v_hospital_subset,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 
 ```
 
@@ -1267,49 +1379,12 @@ Medicaid & CHIP Expenditures <br> `r medicaid$year[["medicaid_payments"]]`
 #| fig-width: 15
 #| fig-height: 5
 
-medicaid[["df_medicaid_trend"]] |> 
-  ggplot(
-    aes(
-      data_year, value,
-      group = sub_category,
-      fill = fill_color, color = fill_color
-    )
-  ) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .4) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 12,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  scale_x_continuous(
-    breaks = range(medicaid[["df_medicaid_trend"]]$data_year),
-    minor_breaks = seq(min(medicaid[["df_medicaid_trend"]]$data_year), max(medicaid[["df_medicaid_trend"]]$data_year)),
-    guide = guide_axis(minor.ticks = TRUE)
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_color_identity() +
-  scale_fill_identity() +
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_size = 35, base_family = "Source Sans 3") +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_text(
-        color = ff_colors$elements[["title"]],
-        face = "bold"
-      ),
-    strip.placement = "outside",
-    axis.text.y = element_blank(),
-    axis.ticks.x = element_line(color = "gray60"),
-    axis.minor.ticks.x.bottom = element_line(color = "gray60"),
-    panel.grid = element_blank(),
-    panel.spacing = unit(2.5, "lines")
-  )
+girafe(
+  ggobj = plot_medicaid_enrollment(
+    medicaid[["df_medicaid_trend"]], label_size = 12
+  ),
+  options = list(opts_hover(css = "cursor:pointer;"))
+)
 ```
 
 #### Row
@@ -1329,51 +1404,15 @@ medicaid[["df_medicaid_trend"]] |>
 #| fig-width: 17
 #| fig-height: 5
 
-medicaid[["df_medicaid_disagg_trend"]] |> 
-  ggplot(
-    aes(
-      data_year, value,
-      group = sub_category,
-      fill = fill_color, color = fill_color
-    )
-  ) +
-  geom_hline(yintercept = 0, color = ff_colors$elements[["axis"]]) +
-  geom_area(alpha = .4) +
-  geom_line() +
-  geom_point(aes(y = val_pt), na.rm = TRUE) +
-  geom_text(
-    aes(label = lab_val),
-    vjust = -1, na.rm = TRUE,
-    family = "Source Sans 3", size = 11,
-    color = ff_colors$elements[["annotation"]]
-  ) +
-  facet_grid(. ~ fct_reorder2(sub_category, data_year, value), switch = "y") +
-  scale_x_continuous(
-    breaks = range(medicaid[["df_medicaid_disagg_trend"]]$data_year),
-    minor_breaks = seq(min(medicaid[["df_medicaid_disagg_trend"]]$data_year), max(medicaid[["df_medicaid_disagg_trend"]]$data_year)),
-    guide = guide_axis(minor.ticks = TRUE)
-  ) +
-  scale_y_continuous(expand = c(.001, .001)) +
-  scale_color_identity() +
-  scale_fill_identity() +
-  coord_cartesian(clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme_minimal(base_size = 35, base_family = "Source Sans 3") +
-  theme(
-    legend.position = "none",
-    strip.text =
-      element_text(
-        color = ff_colors$elements[["title"]],
-        face = "bold"
-      ),
-    strip.placement = "outside",
-    axis.text.y = element_blank(),
-    axis.ticks.x = element_line(color = "gray60"),
-    axis.minor.ticks.x.bottom = element_line(color = "gray60"),
-    panel.grid = element_blank(),
-    panel.spacing = unit(5, "lines")
+girafe(
+  ggobj = plot_medicaid_enrollment(
+    medicaid[["df_medicaid_disagg_trend"]], label_size = 11, facet = TRUE
+  ),
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
   )
-
+)
 ```
 
 ### Column {width="50%"}
@@ -1393,12 +1432,18 @@ medicaid[["df_medicaid_disagg_trend"]] |>
 #| fig-width: 25
 #| fig-height: 15
 
-medicaid[["df_medicaid_exp_sub"]] |>
+v_medicaid_exp_sub <- medicaid[["df_medicaid_exp_sub"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value))) +
   geom_blank(aes(x = value * 1.3)) +
-  geom_col(fill = ff_colors$base[["teal"]]) +
-  geom_text(
-    aes(label = value_fmt),
+  geom_col_interactive(
+    aes(data_id = sub_category),
+    fill = ff_colors$base[["teal"]]
+    ) +
+  geom_text_interactive(
+    aes(
+      label = value_fmt,
+      data_id = sub_category
+      ),
     hjust = -.1, family = "Source Sans 3",
     color = ff_colors$elements[["annotation"]],
     size = 14
@@ -1419,6 +1464,14 @@ medicaid[["df_medicaid_exp_sub"]] |>
         color = ff_colors$elements[["title"]]
       )
   )
+
+girafe(
+  ggobj = v_medicaid_exp_sub,
+  options = list(
+    opts_hover(css = "cursor:pointer;"),
+    opts_hover_inv(css = "opacity:0.3;")
+  )
+)
 ```
 
 ## Row {.no-title height="5%"}
