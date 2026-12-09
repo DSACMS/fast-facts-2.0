@@ -1348,7 +1348,7 @@ girafe(
 ## Row {height="20%"}
 
 :::{.valuebox .text-white label = "ban_medicaid" icon="people-fill" color="#009F9D"}
-Medicaid & CHIP Beneficiaries <br> `r medicaid$years[["medicaid_enrollment"]] |> str_sub(start = -4)`
+Medicaid & CHIP Beneficiaries <br> `r medicaid$years[["medicaid_enrollment"]]`
  
 `r medicaid$bans[["medicaid_enrollment"]]`
 
