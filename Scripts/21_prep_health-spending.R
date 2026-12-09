@@ -94,6 +94,9 @@ df_nhe_pc <- df_ff |>
     sub_category,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     fill_color,
     val_pt,
@@ -147,7 +150,16 @@ df_insurance <- df_ff |>
     is_latest == TRUE,
     category == "Health Insurance",
   ) |>
-  select(category, sub_category, data_year, value) |>
+  select(
+    category,
+    sub_category,
+    period_type,
+    data_year,
+    source,
+    source_origin,
+    release_date,
+    value
+  ) |>
   mutate(
     value_fmt = fmt_dynamic(value),
     share = value / sum(value),
@@ -216,7 +228,20 @@ df_spend <- df_ff |>
     ),
     sub_category = fct_reorder(sub_category, value, sum)
   ) |>
-  select(category, sub_category, value, share, value_fmt, share_fmt, fill_color)
+  select(
+    category,
+    sub_category,
+    period_type,
+    data_year,
+    source,
+    source_origin,
+    release_date,
+    value,
+    share,
+    value_fmt,
+    share_fmt,
+    fill_color
+  )
 
 
 # BUNDLING ---------------------------------------------------------------

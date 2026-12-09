@@ -45,6 +45,9 @@ df_cs_trend <- df_ff |>
     metric,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     bound
   )
