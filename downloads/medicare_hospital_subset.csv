@@ -1,0 +1,8 @@
+provider_type,category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Institutional,Hospitals,Short Stay,CY,2024,3133,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,Psychiatric,CY,2024,646,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,Rehabilitation,CY,2024,397,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,Children's,CY,2024,94,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,Long Term,CY,2024,324,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,Critical Access,CY,2024,1372,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,Religious Non-Medical,CY,2024,12,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01

@@ -1,0 +1,67 @@
+category,sub_category,metric,period_type,data_year,value,source,source_origin,release_date
+Part A,"Part A, Inpatient Hospital",deductible,CY,2021,1484,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,"Part A, Inpatient Hospital",deductible,CY,2022,1556,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,"Inpatient Hospital Day, Days 61-90",coinsurance,CY,2021,371,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,"Inpatient Hospital Day, Days 61-90",coinsurance,CY,2022,389,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,Lifetime Reserve Day,coinsurance,CY,2021,742,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,Lifetime Reserve Day,coinsurance,CY,2022,778,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,"Skilled Nursing Facility Day, Days 21-100",coinsurance,CY,2021,185.5,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,"Skilled Nursing Facility Day, Days 21-100",coinsurance,CY,2022,194.5,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part B,Part B,deductible,CY,2021,203,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part B,Part B,deductible,CY,2022,233,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part D,"Part D, Maximum",deductible,CY,2021,445,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part D,"Part D, Maximum",deductible,CY,2022,480,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part D,Out-of-Pocket Threshold,out_of_pocket,CY,2021,6550,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part D,Out-of-Pocket Threshold,out_of_pocket,CY,2022,7050,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part A, Full",premium,CY,2021,471,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part A, Full",premium,CY,2022,499,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Standard",premium,CY,2021,148.5,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Maximum",premium,CY,2021,504.9,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Standard",premium,CY,2022,170.1,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Maximum",premium,CY,2022,578.3,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Part A,"Part A, Inpatient Hospital",deductible,CY,2023,1600,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part A,"Inpatient Hospital Day, Days 61-90",coinsurance,CY,2023,400,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part A,Lifetime Reserve Day,coinsurance,CY,2023,800,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part A,"Skilled Nursing Facility Day, Days 21-100",coinsurance,CY,2023,200,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part B,Part B,deductible,CY,2023,226,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part D,"Part D, Maximum",deductible,CY,2023,505,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part D,Out-of-Pocket Threshold,out_of_pocket,CY,2023,7400,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part A, Reduced",premium,CY,2023,278,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part A, Full",premium,CY,2023,506,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part B, Standard",premium,CY,2023,164.9,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part B, Maximum",premium,CY,2023,560.5,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Part A,"Part A, Inpatient Hospital",deductible,CY,2024,1632,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part A,"Inpatient Hospital Day, Days 61-90",coinsurance,CY,2024,408,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part A,Lifetime Reserve Day,coinsurance,CY,2024,816,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part A,"Skilled Nursing Facility Day, Days 21-100",coinsurance,CY,2024,204,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part B,Part B,deductible,CY,2024,240,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part D,"Part D, Maximum",deductible,CY,2024,545,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part D,Out-of-Pocket Threshold,out_of_pocket,CY,2024,8000,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part A, Reduced",premium,CY,2024,278,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part A, Full",premium,CY,2024,505,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part B, Standard",premium,CY,2024,174.7,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part B, Maximum",premium,CY,2024,594,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Part A,"Part A, Inpatient Hospital",deductible,CY,2025,1676,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,"Part A, Inpatient Hospital",deductible,CY,2026,1736,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,"Inpatient Hospital Day, Days 61-90",coinsurance,CY,2025,419,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,"Inpatient Hospital Day, Days 61-90",coinsurance,CY,2026,434,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,Lifetime Reserve Day,coinsurance,CY,2025,838,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,Lifetime Reserve Day,coinsurance,CY,2026,868,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,"Skilled Nursing Facility Day, Days 21-100",coinsurance,CY,2025,209.5,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part A,"Skilled Nursing Facility Day, Days 21-100",coinsurance,CY,2026,217,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part B,Part B,deductible,CY,2025,257,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part B,Part B,deductible,CY,2026,283,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part D,"Part D, Maximum",deductible,CY,2025,590,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part D,"Part D, Maximum",deductible,CY,2026,615,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part D,Out-of-Pocket Threshold,out_of_pocket,CY,2025,2000,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Part D,Out-of-Pocket Threshold,out_of_pocket,CY,2026,2100,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Reduced",premium,CY,2025,285,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Reduced",premium,CY,2026,311,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Full",premium,CY,2025,518,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Full",premium,CY,2026,565,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Standard",premium,CY,2025,185,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Maximum",premium,CY,2025,628.9,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Standard",premium,CY,2026,202.9,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Maximum",premium,CY,2026,689.9,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Reduced",premium,CY,2021,259,CMS Newsroom Fact Sheets,CMS/Centers for Medicare & Medicaid Services,2020-11-06
+Premiums,"Part A, Reduced",premium,CY,2022,274,CMS Newsroom Fact Sheets,CMS/Centers for Medicare & Medicaid Services,2021-11-12

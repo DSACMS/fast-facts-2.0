@@ -1,0 +1,37 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Part A and/or Part B,Medicare Advantage,CY,2008,9985121,CPS_MDCR_ENROLL_AB_15.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Medicare Advantage,CY,2009,11077880,CPS_MDCR_ENROLL_AB_15.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Medicare Advantage,CY,2010,11667132,CPS_MDCR_ENROLL_AB_15.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Medicare Advantage,CY,2011,12353276,CPS_MDCR_ENROLL_AB_15.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Medicare Advantage,CY,2012,13555092,CPS_MDCR_ENROLL_AB_15.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Original Medicare,CY,2008,35496280,CPS_MDCR_ENROLL_AB_9.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics,  CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Original Medicare,CY,2009,35482719,CPS_MDCR_ENROLL_AB_9.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics,  CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Original Medicare,CY,2010,35996264,CPS_MDCR_ENROLL_AB_9.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics,  CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Original Medicare,CY,2011,36539482,CPS_MDCR_ENROLL_AB_9.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics,  CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Original Medicare,CY,2012,37213622,CPS_MDCR_ENROLL_AB_9.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics,  CMS Chronic Conditions Data Warehouse.",2013-01-01
+Parts A and/or B,Original Medicare,CY,2013,37613096,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2013,14812563,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2014,37790022,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2014,16222665,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2015,38024671,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2015,17470948,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2016,38609842,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2016,18370800,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2017,38667256,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2017,19789413,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2018,38664452,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2018,21324800,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2019,38576339,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2019,22937498,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2020,37775358,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2020,25063922,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2021,36355437,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2021,27536246,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2022,35270914,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2022,29829632,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2023,34367703,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2023,32142166,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2024,33913847,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2024,34081269,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Original Medicare,CY,2025,34044760,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Medicare Advantage,CY,2025,35347025,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01

@@ -1,0 +1,13 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Part D,Utilizers,CY,2019,45100000,CMSFastFactsNov2021.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2021-11-01
+Part D,Prescription Drug Events,CY,2019,1500000000,CMSFastFactsNov2021.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2021-11-01
+Part D,Utilizers,CY,2020,46200000,CMSFastFactsAug2022.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2022-08-01
+Part D,Prescription Drug Events,CY,2020,1500000000,CMSFastFactsAug2022.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2022-08-01
+Part D,Utilizers,CY,2021,47600000,CMSFastFactsOct2023_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2023-10-01
+Part D,Prescription Drug Events,CY,2021,1500000000,CMSFastFactsOct2023_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2023-10-01
+Part D,Utilizers,CY,2022,49200000,CMSFastFactsMar2024_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2024-03-01
+Part D,Prescription Drug Events,CY,2022,1500000000,CMSFastFactsMar2024_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2024-03-01
+Part D,Utilizers,CY,2023,50800000,CMSFastFacts2025_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2025-04-01
+Part D,Prescription Drug Events,CY,2023,1600000000,CMSFastFacts2025_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2025-04-01
+Part D,Utilizers,CY,2024,53300000,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2026-04-01
+Part D,Prescription Drug Events,CY,2024,1700000000,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2026-04-01
