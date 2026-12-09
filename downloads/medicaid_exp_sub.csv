@@ -1,0 +1,8 @@
+category,sub_category,metric,period_type,data_year,value,source,source_origin,release_date
+Payments (by Selected Type of Service),Inpatient Services,expenditure,FY,2024,72500000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01
+Payments (by Selected Type of Service),Long-Term Care,expenditure,FY,2024,190900000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01
+Payments (by Selected Type of Service),"Physician, Lab & Other Services",expenditure,FY,2024,129500000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01
+Payments (by Selected Type of Service),Prescription Drugs,expenditure,FY,2024,22200000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01
+Payments (by Selected Type of Service),Managed Care,expenditure,FY,2024,509000000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01
+Payments (by Selected Type of Service),Administrative,expenditure,FY,2024,41500000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01
+Payments (by Selected Type of Service),Other Services,expenditure,FY,2024,11800000000,CMSFastFacts2026.xlsx,CMS/Center for Medicaid and CHIP Services,2026-04-01

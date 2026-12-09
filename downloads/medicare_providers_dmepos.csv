@@ -1,0 +1,11 @@
+provider_type,category,period_type,data_year,value,source,source_origin,release_date
+DMEPOS,All Other Providers,CY,2024,4717,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,General Practice,CY,2024,1114,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Individual Prosthetist/Orthotist,CY,2024,2482,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Medical Supply Company,CY,2024,8285,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Ophthalmology,CY,2024,780,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Optician,CY,2024,716,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Optometry,CY,2024,2935,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Orthopedic Surgery,CY,2024,1951,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Pharmacy,CY,2024,42761,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+DMEPOS,Podiatry,CY,2024,4022,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
