@@ -1,0 +1,48 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Match stable title text rather than release years, which change over time.
+  const downloads = [
+    ["NHE share of GDP", "medicare_nhe_gdp_share.csv"],
+    ["NHE per capita", "medicare_nhe_pc.csv"],
+    ["NHE by Source of Funds", "medicare_nhe_sources.csv"],
+    ["National Health Insurance Expenditures by Payer", "medicare_insurance.csv"],
+    ["CMS Spending by Category", "medicare_spend.csv"],
+    ["Medicare Advantage Now Exceeds", "medicare_trend.csv"],
+    ["Medicare Sub-Populations Trends", "medicare_disagg_trend.csv"],
+    ["Original Medicare Utilization & Spending", "medicare_util.csv"],
+    ["Part D Utilization", "medicare_part_d_util.csv"],
+    ["Part D Expenditures", "medicare_part_d_exp.csv"],
+    ["Premiums", "medicare_cs_trend.csv"],
+    ["Deductibles", "medicare_cs_trend.csv"],
+    ["Coinsurance (Part A)", "medicare_cs_trend.csv"],
+    ["Part D Out-of-Pocket Threshold", "medicare_cs_trend.csv"],
+    ["Non-Institutional Provider Types", "medicare_provider_noninst.csv"],
+    ["DMEPOS Provider Types", "medicare_providers_dmepos.csv"],
+    ["Institutional Provider Types", "medicare_provider_inst.csv"],
+    ["Hospital Provider Subset", "medicare_hospital_subset.csv"],
+    ["Medicaid & CHIP Beneficiary Trends", "medicaid_trend.csv"],
+    ["Medicaid & CHIP Sub-Populations Trends", "medicaid_disagg_trend.csv"],
+    ["Medicaid & CHIP Expenditures by Service", "medicaid_exp_sub.csv"]
+  ];
+
+  document.querySelectorAll(".quarto-dashboard .card.cell[data-title]").forEach(card => {
+    const title = card.dataset.title.trim().replace(/\s+/g, " ");
+    const match = downloads.find(([prefix]) => title.startsWith(prefix));
+    const header = card.querySelector(":scope > .card-header");
+
+    if (!match || !header || header.querySelector(".ff-download-button")) return;
+
+    const [, file] = match;
+    const link = document.createElement("a");
+    link.className = "ff-download-button";
+    link.href = `downloads/${file}`;
+    link.download = file;
+    link.title = `Download data for ${title} (CSV)`;
+    link.setAttribute("aria-label", link.title);
+    link.innerHTML = '<i class="bi bi-download" aria-hidden="true"></i>';
+
+    header.classList.add("ff-has-download");
+    header.append(link);
+  });
+});
+</script>
