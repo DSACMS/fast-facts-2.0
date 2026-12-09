@@ -380,7 +380,7 @@ h1, h2, h3, h4, h5, h6,
   align-items: center;
   border: 1px solid transparent;
   border-radius: $border-radius-sm;
-  color: $blue-700;
+  color: $wgray-700; //$blue-700;
   display: inline-flex;
   flex: 0 0 1.55rem;
   font-size: 0.85rem;
@@ -391,9 +391,9 @@ h1, h2, h3, h4, h5, h6,
   width: 1.55rem;
 
   &:hover {
-    background-color: $blue-100;
-    border-color: $blue-200;
-    color: $blue-900;
+    background-color: $wgray-100; //$blue-100;
+    border-color: $wgray-200; //$blue-200;
+    color: $wgray-900; //$blue-900;
     text-decoration: none;
   }
 
