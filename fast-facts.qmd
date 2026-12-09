@@ -77,6 +77,7 @@ walk(
 ```{r}
 #| label: download
 #| include: false
+#| eval: false
 
 #update viz data files user can download
 download_data <- c(
