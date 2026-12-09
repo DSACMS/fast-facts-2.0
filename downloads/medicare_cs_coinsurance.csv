@@ -1,0 +1,19 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Coinsurance,"Inpatient Hospital Day, Days 61-90",CY,2021,371,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Coinsurance,"Inpatient Hospital Day, Days 61-90",CY,2022,389,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Coinsurance,Lifetime Reserve Day,CY,2021,742,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Coinsurance,Lifetime Reserve Day,CY,2022,778,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Coinsurance,"Skilled Nursing Facility Day, Days 21-100",CY,2021,185.5,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Coinsurance,"Skilled Nursing Facility Day, Days 21-100",CY,2022,194.5,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Coinsurance,"Inpatient Hospital Day, Days 61-90",CY,2023,400,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Coinsurance,Lifetime Reserve Day,CY,2023,800,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Coinsurance,"Skilled Nursing Facility Day, Days 21-100",CY,2023,200,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Coinsurance,"Inpatient Hospital Day, Days 61-90",CY,2024,408,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Coinsurance,Lifetime Reserve Day,CY,2024,816,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Coinsurance,"Skilled Nursing Facility Day, Days 21-100",CY,2024,204,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Coinsurance,"Inpatient Hospital Day, Days 61-90",CY,2025,419,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Coinsurance,"Inpatient Hospital Day, Days 61-90",CY,2026,434,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Coinsurance,Lifetime Reserve Day,CY,2025,838,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Coinsurance,Lifetime Reserve Day,CY,2026,868,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Coinsurance,"Skilled Nursing Facility Day, Days 21-100",CY,2025,209.5,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Coinsurance,"Skilled Nursing Facility Day, Days 21-100",CY,2026,217,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01

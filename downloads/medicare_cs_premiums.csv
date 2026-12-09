@@ -1,0 +1,25 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Premiums,"Part A, Full",CY,2021,471,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part A, Full",CY,2022,499,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Standard",CY,2021,148.5,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Maximum",CY,2021,504.9,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Standard",CY,2022,170.1,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part B, Maximum",CY,2022,578.3,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Premiums,"Part A, Reduced",CY,2023,278,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part A, Full",CY,2023,506,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part B, Standard",CY,2023,164.9,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part B, Maximum",CY,2023,560.5,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Premiums,"Part A, Reduced",CY,2024,278,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part A, Full",CY,2024,505,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part B, Standard",CY,2024,174.7,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part B, Maximum",CY,2024,594,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Premiums,"Part A, Reduced",CY,2025,285,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Reduced",CY,2026,311,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Full",CY,2025,518,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Full",CY,2026,565,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Standard",CY,2025,185,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Maximum",CY,2025,628.9,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Standard",CY,2026,202.9,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part B, Maximum",CY,2026,689.9,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Premiums,"Part A, Reduced",CY,2021,259,CMS Newsroom Fact Sheets,CMS/Centers for Medicare & Medicaid Services,2020-11-06
+Premiums,"Part A, Reduced",CY,2022,274,CMS Newsroom Fact Sheets,CMS/Centers for Medicare & Medicaid Services,2021-11-12
