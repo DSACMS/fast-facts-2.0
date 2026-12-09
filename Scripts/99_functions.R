@@ -57,7 +57,6 @@ export_download <- function(data, data_name, output_dir = "downloads") {
     "provider_type",
     "category",
     "sub_category",
-    "metric",
     "period_type",
     "data_year",
     "value",
@@ -76,8 +75,12 @@ export_download <- function(data, data_name, output_dir = "downloads") {
     cli::cli_abort("{.arg data_name} must be one non-empty string.")
   }
 
-  if (!is.character(output_dir) || length(output_dir) != 1L ||
-      is.na(output_dir) || !nzchar(output_dir)) {
+  if (
+    !is.character(output_dir) ||
+      length(output_dir) != 1L ||
+      is.na(output_dir) ||
+      !nzchar(output_dir)
+  ) {
     cli::cli_abort("{.arg output_dir} must be one non-empty path.")
   }
 
@@ -109,7 +112,7 @@ export_download <- function(data, data_name, output_dir = "downloads") {
     )
 
   optional_columns <- intersect(
-    c("provider_type", "metric", "value", "persons_served", "payments"),
+    c("provider_type", "value", "persons_served", "payments"),
     names(download)
   )
 
@@ -1627,17 +1630,14 @@ makeContent.ff_interactive_repel_tree <- function(x) {
 #'
 #' @param data The processed cost-sharing trends data frame (`df_cs_trend`).
 #'   Pass all metrics to use the same year range across cards.
-#' @param metric A single value from `data$metric_lab` identifying the metric
-#'   to plot.
 #' @param tooltip_label A character string shown before the dollar amount in
 #'   each tooltip.
 #' @param label_hjust Numeric horizontal justification for the endpoint value
 #'   labels. Defaults to `0.5` (centered).
 #' @return A ggplot object with interactive layers, ready for
 #'   `ggiraph::girafe()`.
-plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
+plot_cost_sharing <- function(data, tooltip_label, label_hjust = .5) {
   data |>
-    filter(metric_lab == .env$metric) |>
     ggplot(aes(
       data_year,
       value,

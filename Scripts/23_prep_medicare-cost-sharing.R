@@ -136,7 +136,7 @@ df_cs_trend <- df_cs_trend |>
   fill(val_curr, .direction = "updown") |>
   ungroup()
 
-#(sub)categoriessub-categories exists in the last 2 years (to exclude older)
+#(sub)categoriesexists in the last 2 years (to exclude older)
 df_recent <- df_cs_trend |>
   filter(data_year >= max(data_year) - 1) |>
   distinct(category, sub_category)
@@ -167,6 +167,24 @@ v_cs_cats <- c(
 df_cs_trend <- df_cs_trend |>
   mutate(sub_category = factor(sub_category, v_cs_cats))
 
+#Move metric over to category for download standardization purposes
+df_cs_trend <- df_cs_trend |>
+  mutate(
+    category = metric |>
+      str_replace("(premium|deductible)", "\\1s") |>
+      str_replace("(out_of_pocket)", "\\1 threshold") |>
+      str_replace_all("_", "-") |>
+      str_to_sentence()
+  ) |>
+  select(-metric)
+
+#create seperate datafames for each plot
+df_cs_premiums <- df_cs_trend |> filter(category == "Premiums")
+df_cs_coinsurance <- df_cs_trend |> filter(category == "Coinsurance")
+df_cs_deductibles <- df_cs_trend |> filter(category == "Deductibles")
+df_cs_outofpocket <- df_cs_trend |>
+  filter(category == "Out-of-pocket threshold")
+
 
 # BUNDLING ---------------------------------------------------------------
 
@@ -191,7 +209,10 @@ v_costsharing_footnote <- str_glue(
 
 #bundle tab data points/frames
 cost_sharing <- list(
-  df_cs_trend = df_cs_trend,
+  df_cs_premiums = df_cs_premiums,
+  df_cs_coinsurance = df_cs_coinsurance,
+  df_cs_deductibles = df_cs_deductibles,
+  df_cs_outofpocket = df_cs_outofpocket,
   footnote = v_costsharing_footnote
 )
 

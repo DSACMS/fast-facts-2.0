@@ -97,7 +97,12 @@ download_data <- c(
     "df_part_d_util",
     "df_part_d_exp"
   )],
-  cost_sharing["df_cs_trend"],
+  cost_sharing[c(
+    "df_cs_premiums",
+    "df_cs_coinsurance",
+    "df_cs_deductibles",
+    "df_cs_outofpocket"
+  )],
   providers[c(
     "df_provider_noninst",
     "df_providers_dmepos",
@@ -1030,7 +1035,7 @@ girafe(ggobj = v_part_d_exp)
 #| fig-width: 14
 #| fig-height: 6
 
-cost_sharing_trend <- cost_sharing[["df_cs_trend"]]
+cost_sharing_trend <- cost_sharing[["df_cs_premiums"]]
 
 cost_sharing_hover <- list(
   opts_hover(css = "cursor:pointer;"),
@@ -1038,8 +1043,10 @@ cost_sharing_hover <- list(
 )
 
 girafe(
-  ggobj = plot_cost_sharing(cost_sharing_trend, "Premiums", "Premium", label_hjust = .7),
-  options = cost_sharing_hover
+  ggobj = plot_cost_sharing(
+    cost_sharing[["df_cs_premiums"]], "Premium", label_hjust = .7
+    ),
+    options = cost_sharing_hover
 )
 
 ```
@@ -1060,7 +1067,10 @@ girafe(
 #| fig-height: 6
 
 girafe(
-  ggobj = plot_cost_sharing(cost_sharing_trend, "Deductibles", "Deductible"),
+  ggobj = 
+    plot_cost_sharing(
+    cost_sharing[["df_cs_deductibles"]], "Deductible"
+    ),
   options = cost_sharing_hover
 )
 
@@ -1084,7 +1094,9 @@ girafe(
 #| fig-height: 6
 
 girafe(
-  ggobj = plot_cost_sharing(cost_sharing_trend, "Part A Coinsurance", "Daily coinsurance"),
+  ggobj = plot_cost_sharing(
+    cost_sharing[["df_cs_coinsurance"]], "Daily coinsurance"
+    ),
   options = cost_sharing_hover
 )
 
@@ -1104,7 +1116,7 @@ girafe(
 #| fig-height: 6
 
 v_outofpocket <- plot_cost_sharing(
-  cost_sharing_trend, "Part D Out-of-Pocket Threshold", "Out-of-pocket threshold"
+  cost_sharing[["df_cs_outofpocket"]], "Out-of-pocket threshold"
 )
 
 girafe(

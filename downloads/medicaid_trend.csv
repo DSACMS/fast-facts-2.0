@@ -1,10 +1,10 @@
-category,sub_category,metric,period_type,data_year,value,source,source_origin,release_date
-Medicaid & CHIP,Total,enrollment,CY,2017,73669903,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2018,72074751,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2019,71395619,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2020,80227007,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2021,86746301,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2022,92808776,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2023,85739534,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2024,79146955,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
-Medicaid & CHIP,Total,enrollment,CY,2025,78846684,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Medicaid & CHIP,Total,CY,2017,73669903,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2018,72074751,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2019,71395619,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2020,80227007,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2021,86746301,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2022,92808776,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2023,85739534,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2024,79146955,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
+Medicaid & CHIP,Total,CY,2025,78846684,medicare.gov,Medicaid and CHIP Performance Indicators,2025-04-01
