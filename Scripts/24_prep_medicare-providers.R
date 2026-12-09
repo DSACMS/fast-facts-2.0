@@ -71,7 +71,17 @@ df_provider <- df_ff |>
     str_detect(category, "Total", negate = TRUE),
     is_latest == TRUE,
   ) |>
-  count(provider_type, category, wt = value, name = "value") |>
+  count(
+    provider_type,
+    category,
+    period_type,
+    data_year,
+    source,
+    source_origin,
+    release_date,
+    wt = value,
+    name = "value"
+  ) |>
   group_by(provider_type) |>
   mutate(share = value / sum(value)) |>
   ungroup() |>
@@ -116,7 +126,17 @@ df_hospital_subset <- df_ff |>
     category == "Hospitals",
     is_latest == TRUE,
   ) |>
-  select(sub_category, value) |>
+  select(
+    category,
+    sub_category,
+    provider_type,
+    period_type,
+    data_year,
+    source,
+    source_origin,
+    release_date,
+    value
+  ) |>
   mutate(
     share = value / sum(value),
     value_fmt = label_number(1, scale_cut = cut_short_scale())(value),
