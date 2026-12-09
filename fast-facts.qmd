@@ -74,6 +74,42 @@ walk(
 )
 ```
 
+```{r}
+#| label: download
+#| include: false
+
+#update viz data files user can download
+download_data <- c(
+  health_spending[c(
+    "df_nhe_pc",
+    "df_nhe_sources",
+    "df_insurance",
+    "df_spend"
+  )],
+  medicare[c(
+    "df_medicare_trend",
+    "df_medicare_disagg_trend",
+    "df_medicare_util",
+    "df_part_d_util",
+    "df_part_d_exp"
+  )],
+  cost_sharing["df_cs_trend"],
+  providers[c(
+    "df_provider_noninst",
+    "df_providers_dmepos",
+    "df_provider_inst",
+    "df_hospital_subset"
+  )],
+  medicaid[c(
+    "df_medicaid_trend",
+    "df_medicaid_disagg_trend",
+    "df_medicaid_exp_sub"
+  )]
+)
+
+iwalk(download_data, ~ export_download(.x, .y))
+```
+
 # Health Spending
 
 ## Row {height="20%"}
