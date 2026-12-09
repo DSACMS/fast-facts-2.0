@@ -28,11 +28,15 @@ This product relies on using R and [Quarto](https://quarto.org/docs/dashboards/)
 
 The script to render the final output can be found in the `Scripts/` folder. 
 
-- `01_setup_working_dataset.R` - Reads in each of the Excel tabs from all Fast Fast files in the `Data` folder to produce structured dataset to work from.
-- `02_include_addtl_data.R` - Imports additional CMS data useful for filling in gaps of data that are not available within the Fast Facts resource.
-- `03_data_dictionary.R` - Renders a data dictionary that updates with any inputs to the setup script.
-- `04_data_processing.R` - Munges the data in a way that is needed for the creating visuals to minimal work needs to be done in the Quarto file.
-- `05_render_views.R` - Script that can run prior script before rendering the Quarto views.
+- `01_munge_fast-facts.R` - Reads in each of the Excel tabs from all (historic) Fast Fast files in the `Data` folder to produce structured dataset to work from.
+- `02_munge_addtl-source.R` - Imports additional CMS data useful for filling in gaps of data that are not available within the Fast Facts resource.
+- `11_data_dictionary.R` - Renders a data dictionary that updates with any inputs to the setup script.
+- `21_prep_health-spending` - Munges the data for _health spending tab_ in a way that is needed for the creating visuals, minimizing munging needs to be done in the Quarto file.
+- `22_prep_medicare-utilization` - Munges the data for _Medicare enrollment and utilization tab_ in a way that is needed for the creating visuals, minimizing munging needs to be done in the Quarto file.
+- `23_prep_medicare-cost-sharing` - Munges the data for _Medicare cost sharing tab_ in a way that is needed for the creating visuals, minimizing munging needs to be done in the Quarto file.
+- `23_prep_medicare-providers` - Munges the data for _Medicare providers tab_ in a way that is needed for the creating visuals, minimizing munging needs to be done in the Quarto file.
+- `24_prep_medicaid` - Munges the data for _Medicaid tab_ in a way that is needed for the creating visuals, minimizing munging needs to be done in the Quarto file.
+- `31_render_views.R` - Script that can run prior script before rendering the Quarto views.
 
 Additional utilities can be found in the scripts with prefixes that start with 9*.
 
@@ -41,7 +45,7 @@ Additional utilities can be found in the scripts with prefixes that start with 9
 
 With the scripts run, you can render the Quarto dashbaord file sitting in the base folder of the directory. Run `quarto render fast-facts.qmd` to build. This produces a self-contained fast-facts.html file.
 
-Unlike other Quarto outputs, the dashboard structure that this product utilizes is not able to render a PDF. The `05_render_views.R` is the initial attempt to create screenshots of it to turn into a PDF, but is still in its infancy and requires manual caputring through your internet browser, which is detailed below.
+Unlike other Quarto outputs, the dashboard structure that this product utilizes is not able to render a PDF. The `31_render_views.R` is the initial attempt to create screenshots of it to turn into a PDF, but is still in its infancy and requires manual caputring through your internet browser, which is detailed below.
 
 #### Capturing screenshots
 
@@ -87,11 +91,15 @@ run with `r fs::dir_tree(recurse = 2)
 ├── README.md
 ├── SECURITY.md
 ├── Scripts
-│   ├── 01_setup_working_dataset.R
-│   ├── 02_include_addtl_data.R
-│   ├── 03_data_dictionary.R
-│   ├── 04_data_processing.R
-│   ├── 05_render_views.R
+│   ├── 01_munge_fast-facts.R
+│   ├── 02_munge_addtl-sources.R
+│   ├── 11_build_dictionary.R
+│   ├── 21_prep_health-spending.R
+│   ├── 22_prep_medicare-utilization.R
+│   ├── 23_prep_medicare-cost-sharing.R
+│   ├── 24_prep_medicare-providers.R
+│   ├── 25_prep_medicaid.R
+│   ├── 31_render_views.R
 │   ├── 98_color_system.R
 │   └── 99_functions.R
 ├── assets
