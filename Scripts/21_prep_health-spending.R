@@ -60,7 +60,18 @@ df_nhe_gdp_share <- df_ff |>
     value_fmt = label_percent(1)(value),
     fill_color = ff_colors$base[["green"]]
   ) |>
-  select(category, sub_category, data_year, value, value_fmt, fill_color)
+  select(
+    category,
+    sub_category,
+    period_type,
+    data_year,
+    value,
+    source,
+    source_origin,
+    release_date,
+    value_fmt,
+    fill_color
+  )
 
 #build inverse of NHE GDP share for tile plot
 df_nhe_gdp_share <- df_nhe_gdp_share |>
