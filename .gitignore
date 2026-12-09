@@ -78,6 +78,7 @@ Documents/Local
 
 # specific files
 *.html
+!assets/download-buttons.html
 ~$*.xlsx
 test.qmd
 .Rproj.user

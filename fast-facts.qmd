@@ -5,6 +5,7 @@ logo: assets/CMS_logo_reverse.png
 format: 
   dashboard:
     embed-resources: false
+    include-after-body: assets/download-buttons.html
     fig-format: png
     theme:
       - cosmo
@@ -18,6 +19,7 @@ knitr:
     dpi: 192
 resources:
   - assets/CMS_logo_reverse.png
+  - downloads/*.csv
 execute:
   echo: false
   warning: false
@@ -82,6 +84,7 @@ walk(
 #update viz data files user can download
 download_data <- c(
   health_spending[c(
+    "df_nhe_gdp_share",
     "df_nhe_pc",
     "df_nhe_sources",
     "df_insurance",
