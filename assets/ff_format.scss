@@ -307,6 +307,17 @@ h1, h2, h3, h4, h5, h6,
 
   .card-header {
     padding: 0.4rem 1rem 0.25rem;
+
+    &.ff-has-download {
+      align-items: center;
+      display: flex;
+      gap: 0.35rem;
+
+      .card-title {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+    }
   }
 
   .card-body {
@@ -361,6 +372,41 @@ h1, h2, h3, h4, h5, h6,
         height: 100% !important;
       }
     }
+  }
+}
+
+// Compact CSV control in plot-card headers.
+.ff-download-button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: $border-radius-sm;
+  color: $wgray-700; //$blue-700;
+  display: inline-flex;
+  flex: 0 0 1.55rem;
+  font-size: 0.85rem;
+  height: 1.55rem;
+  justify-content: center;
+  line-height: 1;
+  text-decoration: none;
+  width: 1.55rem;
+
+  &:hover {
+    background-color: $wgray-100; //$blue-100;
+    border-color: $wgray-200; //$blue-200;
+    color: $wgray-900; //$blue-900;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba($ff-medicare, 0.25);
+    outline: 2px solid $ff-medicare;
+    outline-offset: 1px;
+  }
+}
+
+@media print {
+  .ff-download-button {
+    display: none !important;
   }
 }
 

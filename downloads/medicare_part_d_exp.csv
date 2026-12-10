@@ -1,0 +1,13 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Part D,Benefit Payments,CY,2019,97100000000,CMSFastFactsNov2021.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2021-11-01
+Part D,Administrative Expenses,CY,2019,500000000,CMSFastFactsNov2021.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2021-11-01
+Part D,Benefit Payments,CY,2020,104600000000,CMSFastFactsAug2022.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2022-08-01
+Part D,Administrative Expenses,CY,2020,400000000,CMSFastFactsAug2022.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2022-08-01
+Part D,Benefit Payments,CY,2021,104400000000,CMSFastFactsOct2023_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2023-10-01
+Part D,Administrative Expenses,CY,2021,500000000,CMSFastFactsOct2023_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2023-10-01
+Part D,Benefit Payments,CY,2022,125200000000,CMSFastFactsMar2024_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2024-03-01
+Part D,Administrative Expenses,CY,2022,500000000,CMSFastFactsMar2024_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2024-03-01
+Part D,Benefit Payments,CY,2023,130500000000,CMSFastFacts2025_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2025-04-01
+Part D,Administrative Expenses,CY,2023,500000000,CMSFastFacts2025_508.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2025-04-01
+Part D,Benefit Payments,CY,2024,145700000000,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2026-04-01
+Part D,Administrative Expenses,CY,2024,500000000,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics/Office of the Actuary,2026-04-01

@@ -41,6 +41,94 @@ files <- tibble(files = files) |>
 
 # nolint start: object_usage_linter, return_linter.
 
+# Export Dashboard Downloads ----------------------------------------------
+
+#' Prepare and export a dashboard data download
+#'
+#' Keeps the standard public-facing fields that are present in `data`, cleans
+#' chart-specific formatting from text fields, and writes the result as a CSV.
+#'
+#' @param data A data frame used by a dashboard visualization.
+#' @param data_name The data frame's object name, such as `df_nhe_pc`.
+#' @param output_dir Existing directory in which to write the CSV.
+#' @return The path to the CSV, invisibly.
+export_download <- function(data, data_name, output_dir = "downloads") {
+  standard_columns <- c(
+    "provider_type",
+    "category",
+    "sub_category",
+    "period_type",
+    "data_year",
+    "value",
+    "persons_served",
+    "payments",
+    "source",
+    "source_origin",
+    "release_date"
+  )
+
+  if (!is.data.frame(data)) {
+    cli::cli_abort("{.arg data} must be a data frame.")
+  }
+
+  if (length(data_name) != 1 || is.na(data_name) || !nzchar(data_name)) {
+    cli::cli_abort("{.arg data_name} must be one non-empty string.")
+  }
+
+  if (
+    !is.character(output_dir) ||
+      length(output_dir) != 1L ||
+      is.na(output_dir) ||
+      !nzchar(output_dir)
+  ) {
+    cli::cli_abort("{.arg output_dir} must be one non-empty path.")
+  }
+
+  if (!dir.exists(output_dir)) {
+    cli::cli_abort("Output directory does not exist: {.path {output_dir}}.")
+  }
+
+  file_stem <- str_remove(data_name, "^df_")
+
+  if (!str_detect(file_stem, regex("medicare|medicaid", ignore_case = TRUE))) {
+    file_stem <- str_c("medicare_", file_stem)
+  }
+
+  # Spending labels append dollar totals and percentages in parentheses.
+  spending_annotation <- "\\s+\\((?:\\$[\\d,.]+[KMBT]?|[\\d,.]+%)\\)$"
+
+  download <- data |>
+    select(any_of(standard_columns)) |>
+    mutate(
+      across(
+        any_of(c("category", "sub_category")),
+        ~ .x |>
+          str_remove_all(fixed("*")) |>
+          str_remove("(?:<br>\\s*)+$") |>
+          str_replace_all("<br>\\s*", ", ") |>
+          str_squish() |>
+          str_remove(spending_annotation)
+      )
+    )
+
+  optional_columns <- intersect(
+    c("provider_type", "value", "persons_served", "payments"),
+    names(download)
+  )
+
+  empty_optional_columns <- optional_columns[
+    map_lgl(download[optional_columns], ~ all(is.na(.x)))
+  ]
+  download <- download |>
+    select(-all_of(empty_optional_columns))
+
+  output_path <- file.path(output_dir, str_c(file_stem, ".csv"))
+  write_csv(download, output_path, na = "")
+
+  invisible(output_path)
+}
+
+
 # Character Dictionary Sampling ------------------------------------------
 
 # Function to build the character variable summary list
@@ -1542,17 +1630,14 @@ makeContent.ff_interactive_repel_tree <- function(x) {
 #'
 #' @param data The processed cost-sharing trends data frame (`df_cs_trend`).
 #'   Pass all metrics to use the same year range across cards.
-#' @param metric A single value from `data$metric_lab` identifying the metric
-#'   to plot.
 #' @param tooltip_label A character string shown before the dollar amount in
 #'   each tooltip.
 #' @param label_hjust Numeric horizontal justification for the endpoint value
 #'   labels. Defaults to `0.5` (centered).
 #' @return A ggplot object with interactive layers, ready for
 #'   `ggiraph::girafe()`.
-plot_cost_sharing <- function(data, metric, tooltip_label, label_hjust = .5) {
+plot_cost_sharing <- function(data, tooltip_label, label_hjust = .5) {
   data |>
-    filter(metric_lab == .env$metric) |>
     ggplot(aes(
       data_year,
       value,

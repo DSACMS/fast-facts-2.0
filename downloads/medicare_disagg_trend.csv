@@ -1,0 +1,37 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Part A and/or Part B,Aged,CY,2008,38023429,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Disabled,CY,2008,7457972,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Aged,CY,2009,38890149,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Disabled,CY,2009,7670449,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Aged,CY,2010,39733647,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Disabled,CY,2010,7929748,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Aged,CY,2011,40685908,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Disabled,CY,2011,8206850,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Aged,CY,2012,42312831,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Part A and/or Part B,Disabled,CY,2012,8455883,CPS_MDCR_ENROLL_AB_3.xlsx,"Centers for Medicare & Medicaid Services, Office of Enterprise Data and Analytics, CMS Chronic Conditions Data Warehouse.",2013-01-01
+Parts A and/or B,Aged,CY,2013,43761388,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2013,8664271,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2014,45216364,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2014,8796322,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2015,46630411,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2015,8865208,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2016,48142728,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2016,8837913,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2017,49677531,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2017,8779139,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2018,51303346,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2018,8685906,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2019,52990852,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2019,8522984,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2020,54531005,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2020,8308276,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2021,55850449,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2021,8041234,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2022,57355997,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2022,7744549,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2023,59034938,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2023,7474931,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2024,60780044,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2024,7215073,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Aged,CY,2025,62444769,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01
+Parts A and/or B,Disabled,CY,2025,6947017,Medicare_Monthly_Enrollment_Jan_2026.zip,data.cms.gov,2026-01-01

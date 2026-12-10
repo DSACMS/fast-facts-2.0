@@ -1,0 +1,7 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Health Insurance,Private Health Insurance,CY,2024,1644600000000,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01
+Health Insurance,Medicare,CY,2024,1118000000000,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01
+Health Insurance,Medicaid,CY,2024,931700000000,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01
+Health Insurance,CHIP,CY,2024,31000000000,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01
+Health Insurance,Department of Defense,CY,2024,50000000000,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01
+Health Insurance,Department of Veterans Affairs,CY,2024,117600000000,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01

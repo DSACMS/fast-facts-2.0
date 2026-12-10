@@ -1,0 +1,10 @@
+provider_type,category,period_type,data_year,value,source,source_origin,release_date
+Institutional,Ambulatory Surgical Centers,CY,2024,6410,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Comprehensive Outpatient Rehab Facilities,CY,2024,139,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Federally Qualified Health Centers,CY,2024,12342,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Home Health Agencies,CY,2024,12182,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospices,CY,2024,6973,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Hospitals,CY,2024,5978,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Outpatient PT/Speech Pathology,CY,2024,1875,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Rural Health Clinics,CY,2024,5579,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Institutional,Skilled Nursing Facilities,CY,2024,14513,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01

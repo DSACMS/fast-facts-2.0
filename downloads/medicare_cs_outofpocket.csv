@@ -1,0 +1,7 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+Out-of-pocket threshold,Out-of-Pocket Threshold,CY,2021,6550,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Out-of-pocket threshold,Out-of-Pocket Threshold,CY,2022,7050,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+Out-of-pocket threshold,Out-of-Pocket Threshold,CY,2023,7400,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+Out-of-pocket threshold,Out-of-Pocket Threshold,CY,2024,8000,CMSFastFacts2025_508.xlsx,https://www.medicare.gov,2025-04-01
+Out-of-pocket threshold,Out-of-Pocket Threshold,CY,2025,2000,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01
+Out-of-pocket threshold,Out-of-Pocket Threshold,CY,2026,2100,CMSFastFacts2026.xlsx,https://www.medicare.gov,2026-04-01

@@ -91,17 +91,20 @@ df_medicaid_trend <- df_ff |>
     sub_category == "Total",
   ) |>
   select(
-    area,
+    category,
     metric,
     sub_category,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     is_latest,
     source_origin
   ) |>
   mutate(fill_color = ff_colors$base[["teal"]]) |>
-  group_by(area, sub_category) |>
+  group_by(category, sub_category) |>
   mutate(
     val_pt = case_when(
       data_year %in% range(data_year) ~ value
@@ -118,17 +121,20 @@ df_medicaid_trend <- df_ff |>
 #pull diaggregate trends & format labels/colors
 df_medicaid_disagg_trend <- df_ff |>
   filter(
-    area == "Medicaid & CHIP",
+    category == "Medicaid & CHIP",
     sub_category %in%
       c("Children", "Medicaid Expansion Adults", "Dual Eligible"),
     data_year >= 2017
   ) |>
   select(
-    area,
+    category,
     metric,
     sub_category,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     is_latest,
     source_origin
@@ -145,7 +151,7 @@ df_medicaid_disagg_trend <- df_ff |>
     ),
     data_year = as.integer(data_year)
   ) |>
-  group_by(area, sub_category) |>
+  group_by(category, sub_category) |>
   mutate(
     val_pt = case_when(
       data_year == min(data_year) | data_year == max(data_year) ~ value
@@ -173,7 +179,11 @@ df_medicaid_exp_sub <- df_ff |>
     metric,
     category,
     sub_category,
+    period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     is_latest,
     source_origin

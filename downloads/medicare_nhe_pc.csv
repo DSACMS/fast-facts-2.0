@@ -1,0 +1,7 @@
+category,sub_category,period_type,data_year,value,source,source_origin,release_date
+National Health Expenditures,Per Capita,CY,2019,11582,CMSFastFactsNov2021.xlsx,CMS/Office of the Actuary,2021-11-01
+National Health Expenditures,Per Capita,CY,2020,12530,CMSFastFactsAug2022.xlsx,CMS/Office of the Actuary,2022-08-01
+National Health Expenditures,Per Capita,CY,2021,12914,CMSFastFactsOct2023_508.xlsx,CMS/Office of the Actuary,2023-10-01
+National Health Expenditures,Per Capita,CY,2022,13493,CMSFastFactsMar2024_508.xlsx,CMS/Office of the Actuary,2024-03-01
+National Health Expenditures,Per Capita,CY,2023,14570,CMSFastFacts2025_508.xlsx,CMS/Office of the Actuary,2025-04-01
+National Health Expenditures,Per Capita,CY,2024,15474,CMSFastFacts2026.xlsx,CMS/Office of the Actuary,2026-04-01

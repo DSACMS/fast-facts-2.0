@@ -1,0 +1,15 @@
+provider_type,category,period_type,data_year,value,source,source_origin,release_date
+Non-Institutional,All Other Providers,CY,2024,74257,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Ambulance Service Supplier,CY,2024,10297,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Anesthesiology,CY,2024,45664,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Emergency Medicine,CY,2024,54558,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Limited Licensed Practitioners,CY,2024,102614,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Medical Specialties,CY,2024,191970,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Non-Physician Practitioners,CY,2024,684177,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Obstetrics-Gynecology,CY,2024,35109,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Opioid Treatment Programs,CY,2024,1214,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Pathology,CY,2024,12940,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Primary Care,CY,2024,223585,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Psychiatry,CY,2024,28006,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Radiology,CY,2024,42409,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01
+Non-Institutional,Surgical Specialties,CY,2024,113261,CMSFastFacts2026.xlsx,CMS/Office of Enterprise Data & Analytics,2026-04-01

@@ -108,9 +108,13 @@ df_medicare_trend <- df_ff |>
       c("Original Medicare Enrollment", "MA & Other Health Plan Enrollment")
   ) |>
   select(
+    category,
     sub_category,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     is_latest,
     source_origin
@@ -196,9 +200,13 @@ df_medicare_disagg_trend <- df_ff |>
   select(
     area,
     metric,
+    category,
     sub_category,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     is_latest,
     source_origin
@@ -279,6 +287,9 @@ df_medicare_util <- df_medicare_util |>
     metric,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     is_latest,
     source_origin
@@ -349,9 +360,13 @@ df_part_d <- df_part_d |>
   ) |>
   select(
     group,
+    category,
     sub_category,
     period_type,
     data_year,
+    source,
+    source_origin,
+    release_date,
     value,
     end_point,
     point_value_lab,
