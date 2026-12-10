@@ -9,8 +9,8 @@
 # RUN THROUGH SCRIPTS ----------------------------------------------------
 
 #run scripts as needed
-callr::rscript("Scripts/01_setup_working_dataset.R")
-callr::rscript("Scripts/02_include_addtl_data.R")
+callr::rscript("Scripts/01_munge_fast-facts.R")
+callr::rscript("Scripts/02_munge_addtl-sources.R")
 callr::rscript("Scripts/11_build_dictionary.R")
 callr::rscript("Scripts/21_prep_health-spending.R")
 callr::rscript("Scripts/22_prep_medicare-utilization.R")
