@@ -322,6 +322,7 @@ girafe(
 #|   trillion, followed by Medicare at $1.1 trillion and Medicaid at $932
 #|   billion; Veterans Affairs, Defense, and CHIP are much smaller at $118
 #|   billion, $50 billion, and $31 billion, respectively.
+#| out-width: 100%
 #| fig-height: 8
 #| out.height: "100%"
 #| fig-width: 9
