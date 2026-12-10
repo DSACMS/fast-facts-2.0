@@ -375,6 +375,29 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+// Quarto uses content-sized rows below 576px.
+@media (max-width: 575.98px) {
+  .quarto-dashboard .card.cell.bslib-card {
+    .cell-output-display:has(> .girafe.html-widget) {
+      flex: 0 0 auto;
+    }
+
+    .cell-output-display > .girafe.html-widget {
+      position: static;
+      width: 100% !important;
+      height: auto !important;
+
+      .girafe_container_std {
+        height: auto;
+      }
+
+      svg.ggiraph-svg {
+        height: auto !important;
+      }
+    }
+  }
+}
+
 // Compact CSV control in plot-card headers.
 .ff-download-button {
   align-items: center;
