@@ -4,7 +4,7 @@
 # REF ID:   61fccb95aa0b
 # LICENSE:  MIT
 # DATE:     2026-04-03
-# UPDATED:  2026-06-10
+# UPDATED:  2026-12-10
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -21,9 +21,14 @@ source("Scripts/99_functions.R")
 #data output directory
 dir_out <- "Dataout"
 
-#path to data file
-(path <- list.files(dir_out, "FastFactsPlus.*.parquet", full.names = TRUE))
-
+#path to data file (return last version if multiple)
+(path <-
+  list.files(
+    dir_out,
+    "CMSFastFactsPlus_SD_\\d{4}-\\d{2}\\.parquet",
+    full.names = TRUE
+  ) |>
+  max())
 
 # IMPORT ------------------------------------------------------------------
 
