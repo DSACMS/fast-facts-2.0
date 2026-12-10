@@ -16,7 +16,7 @@ A list of core team members responsible for the code and documentation in this r
 
 ## Local Development
 
-For input files, source links, and refresh policies, see the [data source register](Data/README.md).
+For input files, source links, and refresh policies, see the [data source register](Data/README.md). For the update procedure, see the [data update runbook](docs/UPDATE_RUNBOOK.md).
 
 ### Dependencies
 
