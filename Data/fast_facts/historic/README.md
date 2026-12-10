@@ -1,9 +1,15 @@
-The Fast Facts page on [Data.CMS.gov](https://data.cms.gov/fact-sheet/cms-fast-facts) provides the most product release. Prior year releases are not currently posted to [Data.CMS.gov](https://data.cms.gov/fact-sheet/cms-fast-facts), but necessary for trend analysis. This project uses Fast Facts released from 2021 onwards. These files are maintains by [OEDA/IPAG](PAG_Data_Products@cms.hhs.gov).
+# Historical CMS Fast Facts workbooks
 
-Contents locally stored for this project include the following files:
+The dashboard uses local copies of earlier Fast Facts releases for trend analysis. Git ignores the workbooks in this directory. For a rebuild with the full history, obtain the files from the project’s local archive or request missing editions from [OEDA/IPAG](mailto:PAG_Data_Products@cms.hhs.gov). See the [source register](../../data-sources.csv) for how the workbooks are used.
 
-   -  CMSFastFactsNov2021.xlsx
-   -  CMSFastFactsAug2022.xlsx    
-   -  CMSFastFactsOct2023_508.xlsx
-   -  CMSFastFactsMar2024_508.xlsx
-   -  CMSFastFacts2025_508.xlsx 
+The local archive contains these editions:
+
+- `CMSFastFactsNov2021.xlsx`
+- `CMSFastFactsMar2022.xlsx`
+- `CMSFastFactsAug2022.xlsx`
+- `CMSFastFactsMar2023.xlsx`
+- `CMSFastFactsOct2023_508.xlsx`
+- `CMSFastFactsMar2024_508.xlsx`
+- `CMSFastFacts2025_508.xlsx`
+
+If the archive has multiple editions from the same year, the importer selects the latest release for that year.
