@@ -58,6 +58,7 @@ npm-debug.log*
 yarn-debug.log*
 
 # Build Outputs
+/validation-report.md
 dist/
 build/
 target/

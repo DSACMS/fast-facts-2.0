@@ -23,7 +23,15 @@ Keep a copy of the prior dashboard or its release artifacts for comparison. Note
 | National Health Expenditure tables | Check the Historical page for a new tables ZIP. Confirm that it contains the Table 19 workbook and that the expected column and layout are present. Keep one ZIP matching the importer’s `nhe.*tables.zip` pattern in `Data/cms_gov/`. |
 | Medicare Home Health Agency | Check for a newer edition of the Home Health Agency tables. Preserve the outer ZIP filename and nested layout in the register. Confirm that the import range still captures the intended calendar years, combined Parts A and/or B counts, and program payments. |
 
-Record the edition or reporting period checked for each source and whether you replaced the file or retained the existing one. If you retain an older supplemental ZIP for reproducibility, store it outside the active input directories. Keep the January 2026 Medicare Monthly Enrollment extract and the three Medicaid Scorecard exports pinned for historical use. Keep the other inputs marked `pinned` as listed in the register. Update the register if a path, source link, or expected layout changes.
+Record the edition or reporting period checked for each source and whether you replaced the file or retained the existing one. If you retain an older supplemental ZIP for reproducibility, store it outside the active input directories. Keep the Medicaid Scorecard exports and the other inputs marked `pinned` as listed in the register. If refreshing Medicare Monthly Enrollment, use a national annual extract and update its path in the register. Update the register if a path, source link, or expected layout changes.
+
+Run the validator from the repository root before rendering:
+
+```sh
+Rscript Scripts/97_validate_data.R
+```
+
+Open `validation-report.md` after the command finishes. The validator checks the refreshed sources, confirms pinned files are present, and rebuilds the Parquet and chart data in a temporary directory. Errors return a nonzero exit status. Warnings flag potential changes for review, including value changes of 20% or more. Review added and removed observations and reporting years as well. The validator compares refreshed files with Git HEAD and compares rebuilt data with the existing `Dataout/` files. Run it before building or committing the refresh to retain those comparison points. The full dashboard runner runs the same checks before copying validated data to `Dataout/`.
 
 ## 3. Update plot alt text
 
@@ -44,7 +52,7 @@ The chart-download chunk in `fast-facts.qmd` is disabled with `eval: false`. For
 Rscript Scripts/31_render_views.R
 ```
 
-The runner builds both Parquet datasets, generates the data dictionary PDF, prepares the five dashboard tabs, renders the HTML, and attempts to print the dashboard PDF.
+The runner builds and validates both Parquet datasets and the five dashboard data bundles, generates the data dictionary PDF, renders the HTML, and attempts to print the dashboard PDF.
 
 | Expected output | What to look for |
 | --- | --- |
@@ -53,13 +61,13 @@ The runner builds both Parquet datasets, generates the data dictionary PDF, prep
 | Dashboard and downloads | `fast-facts.html`, its companion resources, and the chart CSVs if export was enabled. Preserve the relative paths between the HTML and its companion files when moving the dashboard. |
 | PDFs | `Documents/CMSFastFacts_data-dictionary.pdf` and, when the print step succeeds, the dashboard PDF at the path configured in the runner. If the dashboard PDF is missing tabs, use the [manual capture workflow](../README.md#capturing-screenshots). |
 
-If the runner fails, use the first error to identify the stage and check its source paths and schema against the register. A dictionary PDF failure stops the runner before tab preparation. If you need an HTML preview while resolving it, run scripts 21 through 25 in the [runner’s order](../Scripts/31_render_views.R) after confirming both Parquet files were rebuilt. Then run `quarto render fast-facts.qmd`.
+If validation fails, use the report to identify the stage and check its source paths and schema against the register. If only the dictionary PDF step fails, you can render an HTML preview with `quarto render fast-facts.qmd` using the validated data already written by the runner.
 
 ## 5. Validate the update
 
 - [ ] Compare the new structured and supplemented datasets with the prior build. Look for unexplained changes in row counts, duplicate observations, missing values, or missing source metadata. Review the differences by topic and reporting year.
 - [ ] Open all five dashboard tabs and Notes. Spot-check at least one headline figure per tab against the source workbook or supplemental table. Confirm that each figure shows the correct reporting period and units.
-- [ ] Spot-check the refreshed supplemental figures, including Table 19 spending and combined Home Health Agency figures if those files changed. For overlapping Medicare or Medicaid enrollment years, confirm which source supplies the displayed rows. The supplemental importer replaces Fast Facts rows when `area`, `sub_category`, and `data_year` match, including rows from pinned snapshots.
+- [ ] Spot-check the refreshed supplemental figures, including Table 19 spending and combined Home Health Agency figures if those files changed. For overlapping Medicare or Medicaid enrollment years, confirm which source supplies the displayed rows. The supplemental importer replaces Fast Facts rows when `area`, `sub_category`, and `data_year` match.
 - [ ] Check the release subtitle, footnotes, and chart alt text for old years or values. Open chart downloads and compare a few rows with their charts, including every cost-sharing download link.
 - [ ] Open each PDF being handed off and check that the expected content is present and readable.
 

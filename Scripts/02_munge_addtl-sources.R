@@ -47,7 +47,10 @@ path_medicare_prog_stats <- list.files(
 )
 
 #path data.cms.gov download
-path_medicare_monthly_enroll <- "Data/data_cms_gov/Medicare_Monthly_Enrollment_Jan_2026.zip"
+source_register <- read_csv("Data/data-sources.csv", show_col_types = FALSE)
+path_medicare_monthly_enroll <- source_register |>
+  filter(source_id == "medicare_monthly_enrollment") |>
+  pull(local_path)
 
 #path to historic part a reduce premiums
 path_addtl_premiums <- "Data/cms_gov/cms_newsroom_fact-sheets_premiums.csv"

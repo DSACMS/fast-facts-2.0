@@ -14,7 +14,7 @@
 
 - The Fast Facts importer scans the current and historical workbook folders and reads release dates from filenames. Keep earlier workbooks in `fast_facts/historic/` and check that the new filename parses to the intended release date.
 - Keep one National Health Expenditure tables ZIP in `cms_gov/` that matches the importer’s filename pattern. The Home Health Agency importer expects the exact outer ZIP filename in the register.
-- Keep one file per measure in `medicaid_scorecard/`. The importer reads all files in that folder whose names contain `mac`. The Medicare Monthly Enrollment import uses the exact snapshot filename in the register.
-- When supplemental rows match Fast Facts on `area`, `sub_category`, and `data_year`, the supplemental import replaces those Fast Facts rows. This also applies to overlapping rows from the pinned Medicare Monthly Enrollment and Medicaid Scorecard snapshots.
+- Keep one file per measure in `medicaid_scorecard/`. The importer reads all files in that folder whose names contain `mac`. The Medicare Monthly Enrollment importer reads its path from the register and expects a national annual extract.
+- When supplemental rows match Fast Facts on `area`, `sub_category`, and `data_year`, the supplemental import replaces those Fast Facts rows. This includes overlapping rows from Medicare Monthly Enrollment and the Medicaid Scorecard snapshots.
 
 Update the register when an input path, source link, expected layout, or refresh policy changes. The URLs were carried forward from the repository’s source notes. Blank contact fields indicate that the repository does not record a contact.
