@@ -12,7 +12,7 @@ format:
       - assets/ff_format.scss
     css: assets/print.css
     scrolling: false
-    expandable: false
+    expandable: true
 knitr:
   opts_chunk: 
     dev: ragg_png
