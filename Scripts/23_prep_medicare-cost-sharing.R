@@ -25,7 +25,13 @@ source("Scripts/99_functions.R")
 dir_out <- "Dataout"
 
 #path to main FF data file
-path <- list.files(dir_out, "FastFactsPlus.*.parquet", full.names = TRUE)
+path <-
+  list.files(
+    dir_out,
+    "CMSFastFactsPlus_SD_\\d{4}-\\d{2}\\.parquet",
+    full.names = TRUE
+  ) |>
+  max()
 
 # IMPORT DATA ------------------------------------------------------------
 
