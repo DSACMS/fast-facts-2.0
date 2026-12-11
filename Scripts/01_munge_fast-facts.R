@@ -72,3 +72,10 @@ df_ff <- df_ff |>
 
 #export parquet version
 write_parquet(df_ff, str_glue("{release}.parquet"))
+
+#export the release subtitle for Quarto's front matter
+release_date <- max(df_ff$release_date, na.rm = TRUE)
+yaml::write_yaml(
+  list(subtitle = paste(format(release_date, "%B %Y"), "Release")),
+  file.path(dir_out, "fast-facts-release.yml")
+)

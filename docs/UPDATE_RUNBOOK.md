@@ -44,7 +44,7 @@ The local skill is based on [Emil Hvitfeldt’s Quarto alt-text workflow](https:
 
 ## 4. Build the dashboard
 
-Before rendering, update the subtitle in [fast-facts.qmd](../fast-facts.qmd) to match the Fast Facts edition. If producing the dashboard PDF through the runner, check the hard-coded PDF filename in [Scripts/31_render_views.R](../Scripts/31_render_views.R).
+The dashboard subtitle comes from `Dataout/fast-facts-release.yml`, which [Scripts/01_munge_fast-facts.R](../Scripts/01_munge_fast-facts.R) generates from the latest Fast Facts release date in the structured dataset. If producing the dashboard PDF through the runner, check the hard-coded PDF filename in [Scripts/31_render_views.R](../Scripts/31_render_views.R).
 
 The chart-download chunk in `fast-facts.qmd` is disabled with `eval: false`. For a release with chart CSVs, enable the chunk for the build to regenerate files in `downloads/`. Review the mapping in [assets/download-buttons.html](../assets/download-buttons.html).
 
