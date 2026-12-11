@@ -168,6 +168,11 @@ h1, h2, h3, h4, h5, h6,
   overflow: hidden !important;
   position: relative;
 
+  // Below this breakpoint Quarto sizes the rows from their content.
+  @media (min-width: 576px) {
+    container-type: size;
+  }
+
   .card-body {
     min-height: 100%;
     overflow: hidden !important;
@@ -247,14 +252,37 @@ h1, h2, h3, h4, h5, h6,
   .value-box-showcase {
     align-items: flex-start !important;
     display: flex !important;
-    font-size: clamp(2rem, 2.8vw, 3rem);
+    height: auto;
     justify-content: flex-end !important;
+    line-height: 1;
+    margin: 0;
     opacity: 0.82;
+    overflow: visible !important;
+    padding: 0;
     position: absolute !important;
-    right: 1.1rem !important;
-    top: 0.95rem !important;
+    right: 0 !important;
+    top: 0 !important;
     width: auto !important;
     z-index: 1;
+
+    // Quarto applies its responsive font size directly to the glyph.
+    .quarto-dashboard & > .bi {
+      display: block;
+      font-size: min(3rem, 10cqw);
+      height: auto;
+      line-height: 1;
+      min-width: 0;
+
+      &::before {
+        display: block;
+        vertical-align: baseline;
+      }
+
+      @media (min-width: 576px) {
+        // Leave room for the card body's vertical padding on short screens.
+        font-size: min(3rem, 10cqw, 35cqh, calc(100cqh - 2rem));
+      }
+    }
   }
 
   
