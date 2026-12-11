@@ -244,7 +244,7 @@ report
 
 # nolint end: line_length_linter, quotes_linter.
 
-# EXPORT -----------------------------------------------------------------
+# EXPORT HTML VERSION ----------------------------------------------------
 
 # Inject CSS to prevent header repetition
 css_override <- tags$style(HTML(
@@ -293,3 +293,13 @@ pagedown::chrome_print(
 
 
 unlink("Documents/data_dictionary.html")
+
+
+# EXPORT MARKDOWN VERSION ------------------------------------------------
+
+informant_to_md(
+  informant,
+  data = df_ff,
+  path = "docs/DATA_DICTIONARY.md",
+  title = "Data Dictionary for CMS Fast Facts"
+)

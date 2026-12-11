@@ -1829,3 +1829,93 @@ plot_medicaid_enrollment <- function(data, label_size, facet = FALSE) {
 
   plot
 }
+
+
+# BUILD MARKDOWN DATA DICTIONARY -----------------------------------------
+
+informant_to_md <- function(informant, data, path, title = "Data Dictionary") {
+  m <- informant$metadata
+
+  # collapse text to markdown; trim the indentation from multi-line strings
+  clean <- function(x) {
+    x |>
+      as.character() |>
+      paste(collapse = "\n\n") |>
+      strsplit("\n") |>
+      unlist() |>
+      trimws() |>
+      paste(collapse = "\n") |>
+      gsub(pattern = "\n{3,}", replacement = "\n\n") |>
+      trimws()
+  }
+
+  # named list of text blocks -> "## heading" + body
+  sections <- function(lst, drop = character()) {
+    lst <- lst[!startsWith(names(lst), "_") & !names(lst) %in% drop]
+    purrr::imap_chr(lst, \(txt, nm) paste0("## ", nm, "\n\n", clean(txt)))
+  }
+
+  # make text safe for a single table cell:
+  # escape pipes, turn newlines into <br>, tidy whitespace around existing <br>
+  cell <- function(x) {
+    x |>
+      clean() |>
+      gsub(pattern = "|", replacement = "\\|", fixed = TRUE) |>
+      gsub(pattern = "\n\n+", replacement = "<br><br>") |>
+      gsub(pattern = "\n", replacement = "<br>") |>
+      gsub(pattern = "\\s*<br>\\s*", replacement = "<br>")
+  }
+
+  # split "description <br>Levels (n): a | b | c" into description and levels
+  split_levels <- function(x) {
+    x <- clean(x)
+    loc <- regexpr("\\s*<br>\\s*Levels\\s*", x)
+    if (loc == -1) {
+      return(list(desc = x, levels = ""))
+    }
+    list(
+      desc = substr(x, 1, loc - 1),
+      levels = substring(x, loc + attr(loc, "match.length")) |>
+        sub(pattern = "^:\\s*", replacement = "")
+    )
+  }
+
+  # column types from the data itself
+  types <- purrr::map_chr(data, \(x) class(x)[1])
+
+  col_rows <- m$columns |>
+    purrr::imap_chr(\(x, nm) {
+      parts <- split_levels(x$info)
+      sprintf(
+        "| `%s` | %s | %s | %s |",
+        nm,
+        types[[nm]] %||% "",
+        cell(parts$desc),
+        cell(parts$levels)
+      )
+    })
+
+  col_tbl <- c(
+    "## Columns",
+    "",
+    "| Column | Type | Description | Levels |",
+    "|---|---|---|---|",
+    col_rows
+  )
+
+  out <- c(
+    paste0("# ", title),
+    "",
+    paste(sections(m$table, drop = "name"), collapse = "\n\n"),
+    "",
+    paste(col_tbl, collapse = "\n"),
+    "",
+    paste(sections(m$methodology, drop = "creation"), collapse = "\n\n"),
+    "",
+    "---",
+    "",
+    paste0("_", clean(m$methodology$creation), "_")
+  )
+
+  writeLines(out, path)
+}
