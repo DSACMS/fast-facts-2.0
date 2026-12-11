@@ -139,11 +139,34 @@ df_nhe_sources <- df_nhe_sources |>
       "Government Public Health Activities" ~ "Government Public\nHealth Activities",
       default = sub_category
     ),
-    value_format = fmt_dynamic(value),
+    value_fmt = fmt_dynamic(value),
     fill_color = case_when(
       # sub_category == "National Health\nInsurance Expenditures" ~ "#6E6E6E",
       TRUE ~ ff_colors$base[["green"]]
     )
+  )
+
+#include share for tool tip
+df_nhe_sources <- df_nhe_sources |>
+  group_by(category) |>
+  mutate(
+    share = value / sum(value),
+    share_fmt = label_percent(1)(share)
+  ) |>
+  ungroup() |>
+  select(
+    category,
+    sub_category,
+    period_type,
+    data_year,
+    source,
+    source_origin,
+    release_date,
+    value,
+    share,
+    value_fmt,
+    share_fmt,
+    fill_color
   )
 
 
@@ -180,6 +203,7 @@ df_insurance <- df_ff |>
   mutate(
     value_fmt = fmt_dynamic(value),
     share = value / sum(value),
+    share_fmt = label_percent(1)(share),
     fill_color = case_when(
       str_detect(sub_category, "Medicare") ~ ff_colors$base[["azure"]],
       str_detect(sub_category, "Medicaid") ~ ff_colors$base[["teal"]],

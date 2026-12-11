@@ -278,10 +278,17 @@ v_nhe_sources <- health_spending[["df_nhe_sources"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
   geom_col_interactive(
-    aes(data_id = sub_category)
+    aes(
+        tooltip = paste0(
+          period_type, ": ", data_year,
+          "\n", sub_category, " Expenditures: ", value_fmt,
+          "\nShare of Total: ", share_fmt
+        ),
+      data_id = sub_category
+      )
     ) +
   geom_text_interactive(
-    aes(label = value_format, data_id = sub_category),
+    aes(label = value_fmt, data_id = sub_category),
     hjust = -.1,
     family = "Source Sans 3",
     size = 18,
@@ -331,7 +338,16 @@ girafe(
 v_insurance <- health_spending[["df_insurance"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.3)) +
-  geom_col_interactive(aes(data_id = sub_category)) +
+  geom_col_interactive(
+    aes(
+        tooltip = paste0(
+          period_type, ": ", data_year,
+          "\n", sub_category, " Expenditures: ", value_fmt,
+          "\nShare of Total: ", share_fmt
+        ),
+      data_id = sub_category
+      )
+      ) +
   geom_text_interactive(
     aes(label = value_fmt, data_id = sub_category),
     hjust = -.2, size = 8,
@@ -397,7 +413,16 @@ v_spend <- spend_data |>
   mutate(bar_id = paste("bar", match(category, spend_categories), row_number(), sep = "-")) |>
   ggplot(aes(value, sub_category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col_interactive(aes(data_id = bar_id), width = .8) +
+  geom_col_interactive(
+    aes(
+        tooltip = paste0(
+          period_type, ": ", data_year,
+          "\n", str_remove(sub_category, ' \\(.*'), " Expenditures: ", value_fmt,
+          "\nShare of ", str_remove(category, ' \\(.*'), "Total: ", share_fmt
+        ),
+        data_id = bar_id
+      ), 
+      width = .8) +
   geom_text_interactive(
     aes(label = value_fmt, data_id = bar_id),
     family = "Source Sans 3",
@@ -1194,7 +1219,16 @@ Medicare DMEPOS Providers <br> `r providers$years[["DMEPOS"]]`
 v_provider_noninst <- providers[["df_provider_noninst"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_col_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", str_remove(category, ' Providers'), " Providers: ", value_fmt,
+        "\nShare of ",  provider_type, " Providers: ", share_fmt
+      ),
+      data_id = category
+      ), 
+    width = .8) +
   geom_text_interactive(
     aes(label = value_fmt, data_id = category),
     family = "Source Sans 3",
@@ -1252,7 +1286,17 @@ girafe(
 v_provider_inst <- providers[["df_provider_inst"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.1)) +
-  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_col_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", str_remove(category, ' Providers'), " Providers: ", value_fmt,
+        "\nShare of ",  provider_type, " Providers: ", share_fmt
+      ),
+      data_id = category
+      ), 
+    width = .8
+  ) +
   geom_text_interactive(
     aes(
       label = value_fmt,
@@ -1306,7 +1350,17 @@ girafe(
 v_hospital_subset <- providers[["df_hospital_subset"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value), fill = fill_color)) +
   geom_blank(aes(value * 1.1)) +
-  geom_col_interactive(aes(data_id = sub_category), width = .8) +
+  geom_col_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, " Hospital Providers: ", value_fmt,
+        "\nShare of Hospital Providers: ", share_fmt
+      ),
+      data_id = category
+      ), 
+    width = .8
+  ) +
   geom_text_interactive(
     aes(
       label = value_fmt,
@@ -1360,7 +1414,17 @@ girafe(
 v_providers_dmepos <- providers[["df_providers_dmepos"]] |>
   ggplot(aes(value, category, fill = fill_color)) +
   geom_blank(aes(value * 1.2)) +
-  geom_col_interactive(aes(data_id = category), width = .8) +
+  geom_col_interactive(
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", str_remove(category, ' Providers'), " Providers: ", value_fmt,
+        "\nShare of ",  provider_type, " Providers: ", share_fmt
+      ),
+      data_id = category
+      ), 
+    width = .8
+  ) +
   geom_text_interactive(
     aes(
       label = value_fmt,
@@ -1496,7 +1560,14 @@ v_medicaid_exp_sub <- medicaid[["df_medicaid_exp_sub"]] |>
   ggplot(aes(value, fct_reorder(sub_category, value))) +
   geom_blank(aes(x = value * 1.3)) +
   geom_col_interactive(
-    aes(data_id = sub_category),
+    aes(
+        tooltip = paste0(
+          period_type, ": ", data_year,
+          "\n", sub_category, " Payments: ", value_fmt,
+          "\nShare of Total: ", share_fmt
+        ),
+      data_id = sub_category
+    ),
     fill = ff_colors$base[["teal"]]
     ) +
   geom_text_interactive(

@@ -4,7 +4,7 @@
 # REF ID:   4b4e2514
 # LICENSE:  MIT
 # DATE:     2026-03-20
-# UPDATED:  2026-12-04
+# UPDATED:  2026-12-11
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -199,7 +199,9 @@ df_medicaid_exp_sub <- df_ff |>
     sub_category = str_replace(sub_category, "and", "&"),
     value_fmt = label_number(1, prefix = "$", scale_cut = cut_short_scale())(
       value
-    )
+    ),
+    share = value / sum(value),
+    share_fmt = label_percent(accuracy = 1)(share)
   )
 
 
