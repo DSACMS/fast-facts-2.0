@@ -4,19 +4,16 @@
 # REF ID:   9c1b01c03846
 # LICENSE:  MIT
 # DATE:     2026-04-30
-# UPDATED:  2026-12-09
+# UPDATED:  2026-12-10
 
 # RUN THROUGH SCRIPTS ----------------------------------------------------
 
-#run scripts as needed
-callr::rscript("Scripts/01_setup_working_dataset.R")
-callr::rscript("Scripts/02_include_addtl_data.R")
+#run refresh (runs munging and viz prep files)
+source("Scripts/97_validate_data.R")
+validate_refresh(publish = TRUE)
+
+#build out dictionary
 callr::rscript("Scripts/11_build_dictionary.R")
-callr::rscript("Scripts/21_prep_health-spending.R")
-callr::rscript("Scripts/22_prep_medicare-utilization.R")
-callr::rscript("Scripts/23_prep_medicare-cost-sharing.R")
-callr::rscript("Scripts/24_prep_medicare-providers.R")
-callr::rscript("Scripts/25_prep_medicaid.R")
 
 
 # RENDER QUARTO ----------------------------------------------------------

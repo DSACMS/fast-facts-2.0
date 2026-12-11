@@ -16,6 +16,8 @@ A list of core team members responsible for the code and documentation in this r
 
 ## Local Development
 
+For input files, source links, and refresh policies, see the [data source register](Data/README.md). For the update procedure, see the [data update runbook](docs/UPDATE_RUNBOOK.md).
+
 ### Dependencies
 
 This product relies on using R and [Quarto](https://quarto.org/docs/dashboards/) to extract, munging, and export the visualizations. In addition to having these tools, a variety of R libraries were used in the process. This product leverages a through git/GitHub, but also through creating a reproducible envionment using the [`renv` package](https://rstudio.github.io/renv/index.html), "[making] it easier to share ... code in such a way that everyone gets exactly the same package versions". Loading this R project will allow "renv will automatically bootstrap itself, downloading and installing the appropriate version of renv" and "ask them if they want to download and install all the packages it needs by running `renv::restore()`." As more packages are added, run "`renv::snapshot()` to record the latest package versions in your lockfile." 

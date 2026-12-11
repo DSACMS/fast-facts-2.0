@@ -4,7 +4,7 @@
 # REF ID:   42ad981d
 # LICENSE:  MIT
 # DATE:     2026-05-29
-# UPDATED:  2026-06-10
+# UPDATED:  2026-12-10
 
 # DEPENDENCIES ------------------------------------------------------------
 
@@ -18,8 +18,13 @@ source("Scripts/99_functions.R")
 #data output directory
 dir_out <- "Dataout"
 
-#path to main FF data file
-path <- list.files(dir_out, "FastFacts_SD.*.parquet", full.names = TRUE)
+#path to main FF data file (takes the latest if older versions exist)
+path <- list.files(
+  dir_out,
+  "^CMSFastFacts_SD_\\d{4}-\\d{2}\\.parquet$",
+  full.names = TRUE
+) |>
+  max()
 
 #temp dir for unzipping Medicare historic files
 dir_temp <- tempdir()
@@ -42,7 +47,10 @@ path_medicare_prog_stats <- list.files(
 )
 
 #path data.cms.gov download
-path_medicare_monthly_enroll <- "Data/data_cms_gov/Medicare_Monthly_Enrollment_Jan_2026.zip"
+source_register <- read_csv("Data/data-sources.csv", show_col_types = FALSE)
+path_medicare_monthly_enroll <- source_register |>
+  filter(source_id == "medicare_monthly_enrollment") |>
+  pull(local_path)
 
 #path to historic part a reduce premiums
 path_addtl_premiums <- "Data/cms_gov/cms_newsroom_fact-sheets_premiums.csv"
