@@ -128,14 +128,16 @@ df_medicare_trend <- df_ff |>
   mutate(
     sub_category = sub_category |>
       str_extract("MA|Original Medicare") |>
-      str_replace("MA", "Medicare Advantage")
+      str_replace("MA", "Medicare Advantage"),
+    value_fmt = label_number(.1, scale_cut = cut_short_scale())(value)
   )
 
 #calculate MA v OM annual share
 df_medicare_trend <- df_medicare_trend |>
   group_by(data_year) |>
   mutate(
-    share = value / sum(value)
+    share = value / sum(value),
+    share_fmt = label_percent(accuracy = 1)(share)
   ) |>
   ungroup()
 
@@ -146,7 +148,7 @@ df_medicare_trend <- df_medicare_trend |>
     end_labs = case_when(
       data_year %in% range(data_year) ~
         str_glue(
-          "{label_number(.1, scale_cut = cut_short_scale())(value)} ({label_percent(1)(share)})"
+          "{value_fmt} ({share_fmt})"
         )
     ),
     lab_cat = case_when(data_year == 2016 ~ sub_category),
@@ -218,6 +220,10 @@ df_medicare_disagg_trend <- df_ff |>
     source_origin
   ) |>
   mutate(
+    value_fmt = label_number(
+      accuracy = .1,
+      scale_cut = cut_short_scale()
+    )(value),
     fill_color = recode_values(
       sub_category,
       "Children" ~ ff_colors$base[["plum"]],
@@ -240,6 +246,15 @@ df_medicare_disagg_trend <- df_ff |>
         scale_cut = cut_short_scale()
       )(value)
     )
+  ) |>
+  ungroup()
+
+#disagg share
+df_medicare_disagg_trend <- df_medicare_disagg_trend |>
+  group_by(data_year) |>
+  mutate(
+    share = value / sum(value),
+    share_fmt = label_percent(accuracy = 1)(share)
   ) |>
   ungroup()
 

@@ -566,17 +566,13 @@ Medicare Part D Beneficiaries <br> `r medicare$years[["medicare_part_d_enrollmen
 #| fig-height: 8
 
 v_medicare_trend <- medicare[["df_medicare_trend"]] |>
-  mutate(
-    enrollment_tooltip = paste0(
-      period_type, ": ", data_year,
-      "\n", sub_category, " Beneficiaries: ", 
-      label_number(
-        accuracy = .1,
-        scale_cut = cut_short_scale()
-      )(value)
-    )
-  ) |>
-  ggplot(aes(data_year, value, group = sub_category, fill = fill_color, color = fill_color)) +
+  ggplot(
+    aes(
+      data_year, value, 
+      group = sub_category, fill = fill_color, 
+      color = fill_color
+      )
+  ) +
   geom_blank(aes(y = value * 1.1)) +
   geom_ribbon(
     data = medicare[["df_medicare_ribbon"]],
@@ -596,7 +592,14 @@ v_medicare_trend <- medicare[["df_medicare_trend"]] |>
     linewidth = 3
   ) +
   geom_point_interactive(
-    aes(tooltip = enrollment_tooltip, data_id = sub_category),
+    aes(
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, " Beneficiaries: ", value_fmt,
+        "\nShare of Total Medicare Beneficiaries: ", share_fmt
+        ),
+      data_id = sub_category
+    ),
     size = 12,
     alpha = 0
   ) +
@@ -613,7 +616,15 @@ v_medicare_trend <- medicare[["df_medicare_trend"]] |>
     family = "Source Sans 3 SemiBold"
   ) +
   geom_point_interactive(
-    aes(y = end_pt, tooltip = enrollment_tooltip, data_id = sub_category),
+    aes(
+      y = end_pt, 
+      tooltip = paste0(
+        period_type, ": ", data_year,
+        "\n", sub_category, " Beneficiaries: ", value_fmt,
+        "\nShare of Total Medicare Beneficiaries: ", share_fmt
+        ),
+      data_id = sub_category
+    ),
     na.rm = TRUE,
     shape = 21, size = 8, color = "white",
     stroke = 5 
@@ -700,11 +711,8 @@ v_medicare_disagg_trend <- medicare[["df_medicare_disagg_trend"]] |>
     aes(
       tooltip = paste0(
         period_type, ": ", data_year,
-        "\n", sub_category, " Beneficiaries: ", 
-        label_number(
-          accuracy = .1,
-          scale_cut = cut_short_scale()
-        )(value)
+        "\n", sub_category, " Beneficiaries: ", value_fmt, 
+        "\nShare of Total Medicare Beneficiaries: ", share_fmt
       ),
       data_id = sub_category
     ),
